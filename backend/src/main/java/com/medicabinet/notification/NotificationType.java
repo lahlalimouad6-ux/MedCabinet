@@ -1,0 +1,11 @@
+package com.medicabinet.notification;
+
+public enum NotificationType {
+    APPOINTMENT_REQUESTED,
+    APPOINTMENT_CONFIRMED,
+    APPOINTMENT_CANCELLED,
+    APPOINTMENT_UPDATED,
+    APPOINTMENT_REMINDER,
+    PRESCRIPTION_ISSUED,
+    INVOICE_AVAILABLE
+}

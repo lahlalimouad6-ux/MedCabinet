@@ -1,0 +1,36 @@
+{
+  // Lancement de l'application Flutter depuis VS Code (onglet « Exécuter et déboguer », F5).
+  // Le backend doit être démarré (cd backend && mvnw spring-boot:run).
+  "version": "0.2.0",
+  "configurations": [
+    {
+      // Recommandé : téléphone branché en USB. Exécuter d'abord, une fois par branchement :
+      //   adb reverse tcp:8080 tcp:8080
+      // Le "localhost:8080" du téléphone est alors redirigé vers le PC (aucun pare-feu ni IP à régler).
+      "name": "MediCabinet - Téléphone USB (adb reverse)",
+      "type": "dart",
+      "request": "launch",
+      "cwd": "mobile",
+      "program": "lib/main.dart",
+      "toolArgs": ["--dart-define=API_BASE_URL=http://localhost:8080/api"]
+    },
+    {
+      // Téléphone sur le même Wi-Fi que le PC : remplacer 192.168.1.20 par l'IP du PC (commande ipconfig)
+      // et autoriser le port 8080 dans le pare-feu Windows (voir mobile/README.md).
+      "name": "MediCabinet - Téléphone Wi-Fi (IP du PC)",
+      "type": "dart",
+      "request": "launch",
+      "cwd": "mobile",
+      "program": "lib/main.dart",
+      "toolArgs": ["--dart-define=API_BASE_URL=http://192.168.1.20:8080/api"]
+    },
+    {
+      // Émulateur Android standard : 10.0.2.2 désigne le PC hôte (valeur par défaut de l'application).
+      "name": "MediCabinet - Émulateur Android",
+      "type": "dart",
+      "request": "launch",
+      "cwd": "mobile",
+      "program": "lib/main.dart"
+    }
+  ]
+}

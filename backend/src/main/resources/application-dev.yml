@@ -1,0 +1,12 @@
+# Profil de développement : données de démonstration FICTIVES et logs détaillés.
+app:
+  demo-data:
+    enabled: true
+  password-reset:
+    # Aucun serveur SMTP en développement : le lien est écrit dans la console du backend.
+    log-link: true
+
+logging:
+  level:
+    com.medicabinet: DEBUG
+    org.hibernate.SQL: INFO

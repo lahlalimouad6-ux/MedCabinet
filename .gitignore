@@ -1,0 +1,43 @@
+# ===== Secrets : ne jamais committer =====
+.env
+*.env
+!.env.example
+**/application-local.yml
+**/google-services.json
+**/GoogleService-Info.plist
+**/firebase-adminsdk*.json
+
+# ===== Backend (Maven / IntelliJ) =====
+backend/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+*.iml
+.idea/
+out/
+
+# ===== Flutter =====
+mobile/.dart_tool/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/build/
+mobile/.pub-cache/
+mobile/.pub/
+mobile/android/.gradle/
+mobile/android/local.properties
+mobile/android/app/debug/
+mobile/android/app/release/
+mobile/ios/Pods/
+mobile/ios/.symlinks/
+mobile/ios/Flutter/Generated.xcconfig
+mobile/ios/Flutter/flutter_export_environment.sh
+*.keystore
+*.jks
+key.properties
+
+# ===== Divers =====
+.DS_Store
+Thumbs.db
+*.log
+.vscode/*
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/extensions.json

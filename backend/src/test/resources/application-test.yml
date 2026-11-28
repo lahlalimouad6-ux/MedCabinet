@@ -1,0 +1,21 @@
+# Profil de test : base dédiée medicabinet_test, recréée à chaque exécution (clean + migrate).
+spring:
+  datasource:
+    url: ${TEST_DB_URL:jdbc:mariadb://localhost:3306/medicabinet_test}
+  flyway:
+    clean-disabled: false
+
+app:
+  demo-data:
+    enabled: false
+  bootstrap-admin:
+    email: admin-test@medicabinet.ma
+    password: AdminTest123
+  password-reset:
+    log-link: false
+
+logging:
+  level:
+    com.medicabinet: WARN
+    org.springframework: WARN
+    org.hibernate: WARN

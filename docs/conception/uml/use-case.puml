@@ -1,0 +1,145 @@
+@startuml MediCabinet_UseCases
+' Diagramme de cas d'utilisation complet - MediCabinet
+left to right direction
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+skinparam usecase {
+  BackgroundColor #E3F2FD
+  BorderColor #1976D2
+}
+
+actor "Administrateur" as Admin
+actor "Médecin" as Doctor
+actor "Secrétaire" as Secretary
+actor "Patient" as Patient
+actor "Planificateur\n(système)" as Scheduler
+actor "Utilisateur\nauthentifié" as AuthUser
+
+AuthUser <|-- Admin
+AuthUser <|-- Doctor
+AuthUser <|-- Secretary
+AuthUser <|-- Patient
+
+rectangle "MediCabinet" {
+  package "Authentification" {
+    usecase "Se connecter" as UC_Login
+    usecase "Se déconnecter" as UC_Logout
+    usecase "Renouveler la session" as UC_Refresh
+    usecase "Réinitialiser le mot de passe" as UC_Forgot
+    usecase "Gérer son profil" as UC_Profile
+    usecase "S'inscrire" as UC_Register
+  }
+
+  package "Administration" {
+    usecase "Gérer les comptes\n(créer, modifier, désactiver)" as UC_Users
+    usecase "Gérer les médecins" as UC_Doctors
+    usecase "Définir horaires et absences" as UC_Schedules
+    usecase "Gérer les paramètres du cabinet" as UC_Settings
+    usecase "Consulter le journal d'audit" as UC_Audit
+  }
+
+  package "Patients" {
+    usecase "Créer / modifier un patient" as UC_PatientEdit
+    usecase "Rechercher / filtrer les patients" as UC_PatientSearch
+    usecase "Archiver un patient" as UC_PatientArchive
+    usecase "Créer l'accès patient" as UC_PatientAccount
+  }
+
+  package "Rendez-vous" {
+    usecase "Consulter les disponibilités" as UC_Avail
+    usecase "Demander un rendez-vous" as UC_RequestAppt
+    usecase "Créer / modifier un rendez-vous" as UC_ManageAppt
+    usecase "Confirmer un rendez-vous" as UC_ConfirmAppt
+    usecase "Annuler un rendez-vous" as UC_CancelAppt
+    usecase "Consulter le planning / calendrier" as UC_Planning
+    usecase "Vérifier les conflits" as UC_Conflict
+  }
+
+  package "Médical" {
+    usecase "Réaliser une consultation" as UC_Consult
+    usecase "Saisir un diagnostic" as UC_Diag
+    usecase "Consulter le dossier médical" as UC_Record
+    usecase "Rédiger une ordonnance" as UC_Prescribe
+    usecase "Télécharger l'ordonnance PDF" as UC_PrescPdf
+    usecase "Consulter son historique médical" as UC_MyHistory
+  }
+
+  package "Facturation" {
+    usecase "Créer une facture" as UC_Invoice
+    usecase "Enregistrer un paiement" as UC_Payment
+    usecase "Consulter les impayés" as UC_Unpaid
+    usecase "Consulter ses factures" as UC_MyInvoices
+    usecase "Télécharger la facture PDF" as UC_InvoicePdf
+  }
+
+  package "Suivi" {
+    usecase "Consulter le tableau de bord" as UC_Dashboard
+    usecase "Consulter les notifications" as UC_Notif
+    usecase "Envoyer les rappels de RDV" as UC_Reminder
+  }
+}
+
+' Communs à tous les utilisateurs authentifiés
+AuthUser --> UC_Login
+AuthUser --> UC_Logout
+AuthUser --> UC_Profile
+AuthUser --> UC_Dashboard
+AuthUser --> UC_Notif
+AuthUser --> UC_Forgot
+UC_Login ..> UC_Refresh : <<extend>>
+
+' Administrateur
+Admin --> UC_Users
+Admin --> UC_Doctors
+Admin --> UC_Schedules
+Admin --> UC_Settings
+Admin --> UC_Audit
+Admin --> UC_PatientSearch
+Admin --> UC_Planning
+Admin --> UC_Unpaid
+
+' Médecin
+Doctor --> UC_Planning
+Doctor --> UC_Schedules
+Doctor --> UC_PatientSearch
+Doctor --> UC_Consult
+Doctor --> UC_Record
+Doctor --> UC_Prescribe
+Doctor --> UC_ConfirmAppt
+UC_Consult ..> UC_Record : <<include>>
+UC_Consult ..> UC_Diag : <<include>>
+UC_Prescribe ..> UC_Consult : <<extend>>
+UC_Prescribe ..> UC_PrescPdf : <<include>>
+
+' Secrétaire
+Secretary --> UC_PatientEdit
+Secretary --> UC_PatientSearch
+Secretary --> UC_PatientArchive
+Secretary --> UC_PatientAccount
+Secretary --> UC_ManageAppt
+Secretary --> UC_ConfirmAppt
+Secretary --> UC_CancelAppt
+Secretary --> UC_Planning
+Secretary --> UC_Avail
+Secretary --> UC_Invoice
+Secretary --> UC_Payment
+Secretary --> UC_Unpaid
+UC_ManageAppt ..> UC_Conflict : <<include>>
+UC_Payment ..> UC_Invoice : <<extend>>
+
+' Patient
+Patient --> UC_Register
+Patient --> UC_Avail
+Patient --> UC_RequestAppt
+Patient --> UC_CancelAppt
+Patient --> UC_MyHistory
+Patient --> UC_PrescPdf
+Patient --> UC_MyInvoices
+Patient --> UC_InvoicePdf
+UC_RequestAppt ..> UC_Conflict : <<include>>
+UC_RequestAppt ..> UC_Avail : <<include>>
+
+' Système
+Scheduler --> UC_Reminder
+
+@enduml

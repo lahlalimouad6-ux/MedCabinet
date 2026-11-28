@@ -1,0 +1,14 @@
+# Profil de production : aucune donnée de démonstration, Swagger désactivé.
+app:
+  demo-data:
+    enabled: false
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+logging:
+  level:
+    com.medicabinet: INFO
