@@ -285,7 +285,7 @@ class _DayStrip extends StatelessWidget {
     final today = DateTime.now();
     final days = [for (var i = 0; i < 30; i++) DateTime(today.year, today.month, today.day + i)];
     return SizedBox(
-      height: 74,
+      height: 80,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         itemCount: days.length,
@@ -304,11 +304,16 @@ class _DayStrip extends StatelessWidget {
                 borderRadius: BorderRadius.circular(14),
                 border: Border.all(color: isSelected ? AppColors.primary : AppColors.border),
               ),
-              child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              // Réduit le contenu si la taille du texte est agrandie (accessibilité) au lieu de déborder.
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
                 Text(label[0].substring(0, 3), style: TextStyle(fontSize: 12, color: isSelected ? Colors.white70 : AppColors.textSecondary)),
                 Text('${d.day}', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: isSelected ? Colors.white : AppColors.textPrimary)),
                 Text(Fmt.monthShort(d.month), style: TextStyle(fontSize: 11, color: isSelected ? Colors.white70 : AppColors.textSecondary)),
-              ]),
+                ]),
+              ),
             ),
           );
         },

@@ -70,9 +70,8 @@ class MonthlyActivityChart extends StatelessWidget {
         ),
       ),
       const SizedBox(height: 8),
-      const Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+      const Wrap(alignment: WrapAlignment.center, spacing: 16, runSpacing: 4, children: [
         _Legend(color: AppColors.primary, label: 'Rendez-vous'),
-        SizedBox(width: 16),
         _Legend(color: AppColors.accent, label: 'Consultations'),
       ]),
     ]);

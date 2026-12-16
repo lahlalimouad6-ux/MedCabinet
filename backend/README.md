@@ -52,6 +52,14 @@ TEST_DB_URL=jdbc:mariadb://localhost:3306/medicabinet_test
 JWT_SECRET=<48 octets aléatoires en Base64>
 ADMIN_EMAIL=admin@medicabinet.ma
 ADMIN_PASSWORD=<mot de passe de l'administrateur initial>
+CORS_ALLOWED_ORIGINS=http://localhost:5000,http://127.0.0.1:5000
+# Email « mot de passe oublié » (facultatif, voir section 8)
+SMTP_HOST=
+SMTP_PORT=587
+SMTP_USERNAME=
+SMTP_PASSWORD=
+SMTP_FROM=
+RESET_URL_BASE=http://localhost:5000/#/reset-password
 ```
 
 - Pour générer `JWT_SECRET` dans Git Bash : `head -c 48 /dev/urandom | base64`.
@@ -60,9 +68,13 @@ ADMIN_PASSWORD=<mot de passe de l'administrateur initial>
 
 | Profil | Activation | Effet |
 |---|---|---|
-| `dev` (par défaut) | — | Données de démonstration fictives, lien « mot de passe oublié » affiché dans la console |
-| `prod` | `--spring.profiles.active=prod` | Aucune donnée de démonstration, Swagger désactivé |
-| `test` | automatique dans les tests | Base `medicabinet_test` recréée |
+| `dev` (par défaut) | `start-backend.cmd` | Base réelle `medicabinet`, logs détaillés. Sans SMTP, le lien « mot de passe oublié » est affiché dans la console |
+| `prod` | `start-backend.cmd prod` | Swagger désactivé, aucun lien dans les logs |
+| `smoke` | `start-backend.cmd smoke` | Base **de test** `medicabinet_test` vidée au démarrage, admin de test : uniquement pour `scripts/smoke-test.mjs` |
+| `test` | automatique dans les tests JUnit | Base `medicabinet_test` recréée |
+
+**Aucune donnée n'est insérée automatiquement** dans la base réelle : au premier démarrage, elle
+ne contient que le compte ADMIN défini par `ADMIN_EMAIL` / `ADMIN_PASSWORD` (voir section 6).
 
 ## 4. Lancer le backend
 
@@ -101,7 +113,6 @@ Le serveur démarre sur **http://localhost:8080**. Le message attendu est
 ```
 Successfully applied 8 migrations to schema `medicabinet`
 Compte administrateur initial créé : admin@medicabinet.ma
-Données de démonstration insérées : 3 médecins, 12 patients.
 ```
 
 Pour ouvrir le projet dans IntelliJ IDEA : *File > Open > dossier `backend`*, choisir le JDK 21,
@@ -150,29 +161,35 @@ Importer `docs/postman/MediCabinet.postman_collection.json`. Lancer d'abord une 
 | `PermissionIntegrationTest` | intégration | 401 et 403 par rôle, confidentialité médicale, accès d'un patient aux données d'un autre (IDOR), médecin limité à ses patients |
 | `AppointmentIntegrationTest` | intégration | Conflits 409, créneau libéré, annulation tardive, **8 réservations simultanées : une seule réussit** |
 | `BillingIntegrationTest` | intégration | Facture partiellement payée de bout en bout, isolement entre patients |
+| `PasswordResetMailerTest` | unitaire (Mockito) | Email de réinitialisation : lien + jeton + durée, expéditeur, SMTP désactivé sans hôte, échec SMTP non propagé |
 
 Les tests d'intégration nécessitent que MariaDB soit démarré.
 
 ### Tests de fumée de bout en bout (serveur lancé)
 
-```bash
-node scripts/smoke-test.mjs            # 76 vérifications HTTP sur les données de démo
+Le script crée lui-même ses comptes (secrétaire, 2 médecins avec horaires, patients) puis vérifie
+84 comportements HTTP. Il tourne sur la **base de test** : la base réelle n'est jamais modifiée.
+
+```powershell
+.\start-backend.cmd smoke               # fenêtre 1 : base medicabinet_test vidée au démarrage
+node scripts\smoke-test.mjs             # fenêtre 2 : 84 vérifications
 ```
 
-## 6. Identifiants de démonstration (profil `dev`, données fictives)
+Lancé contre le serveur `dev`, le script s'arrête immédiatement (l'administrateur de test n'y existe pas).
 
-| Rôle | Email | Mot de passe |
+## 6. Premier démarrage : créer les comptes du cabinet
+
+La base réelle démarre vide, avec le seul compte ADMIN de `.env`. Les autres comptes sont créés
+depuis l'application (onglet **Comptes** de l'administrateur, bouton **Nouveau**) :
+
+| Compte | Écran | Remarque |
 |---|---|---|
-| ADMIN | `admin@medicabinet.ma` | valeur de `ADMIN_PASSWORD` dans `.env` |
-| SECRETARY | `secretaire@demo.medicabinet.ma` | `Demo@2026` |
-| DOCTOR (Médecine générale) | `dr.alaoui@demo.medicabinet.ma` | `Demo@2026` |
-| DOCTOR (Cardiologie) | `dr.bennani@demo.medicabinet.ma` | `Demo@2026` |
-| DOCTOR (Pédiatrie) | `dr.chraibi@demo.medicabinet.ma` | `Demo@2026` |
-| PATIENT | `patient@demo.medicabinet.ma` | `Demo@2026` |
+| Secrétaire / autre administrateur | Nouveau > Secrétaire / administrateur | Mot de passe initial choisi par l'admin, à changer dans Profil |
+| Médecin | Nouveau > Médecin | Puis **définir ses horaires** (fiche du médecin > Horaires) : sans horaires, aucun rendez-vous n'est possible |
+| Patient | Nouveau > Patient, puis « Créer l'accès en ligne » sur sa fiche (le patient doit avoir un email) | Ou auto-inscription du patient (« Créer un compte » sur l'écran de connexion) |
 
-Toutes les personnes, adresses et données médicales de démonstration sont **inventées** et
-signalées par la mention « démo ». Le jeu contient environ 4 mois d'historique : rendez-vous,
-consultations, ordonnances, factures et paiements, plus 2 semaines de rendez-vous à venir.
+Ordre conseillé : paramètres du cabinet (nom, adresse, tarif) > médecins et horaires > secrétaire > patients.
+Un administrateur peut aussi définir un nouveau mot de passe pour un compte (Comptes > modifier).
 
 ## 7. Choix techniques notables
 
@@ -194,6 +211,6 @@ consultations, ordonnances, factures et paiements, plus 2 semaines de rendez-vou
 
 | Fonction | État | Pour l'activer |
 |---|---|---|
-| Envoi d'email (mot de passe oublié) | **Non configuré** : le lien est affiché dans la console en profil `dev` | Ajouter `spring-boot-starter-mail` et un serveur SMTP, puis remplacer le log dans `AuthService.forgotPassword` |
-| Notifications push (FCM) | **Désactivé** (`app.fcm.enabled=false`). Les jetons d'appareils sont stockés, mais rien n'est envoyé | Créer un projet Firebase et un compte de service, puis ajouter le SDK Admin (voir guide Phase 4) |
+| Envoi d'email (mot de passe oublié) | **Prêt, désactivé tant que `SMTP_HOST` est vide** (`PasswordResetMailer`). Sans SMTP, le lien est affiché dans la console en profil `dev` | Renseigner `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD` (et `SMTP_FROM`) dans `.env`, puis redémarrer. Gmail : `smtp.gmail.com`, port 587, **mot de passe d'application** (compte Google > Sécurité > Validation en deux étapes > Mots de passe des applications). La console affiche alors `Envoi d'emails activé via ...` |
+| Notifications push (FCM) | **Désactivé** (`app.fcm.enabled=false`). Les jetons d'appareils sont stockés, mais rien n'est envoyé | Voir [docs/guides/firebase.md](../docs/guides/firebase.md) |
 | Rappels de rendez-vous | **Actif** : notification interne chaque jour à 18:00 pour les RDV du lendemain | Horaire réglable par `app.reminders.cron` |

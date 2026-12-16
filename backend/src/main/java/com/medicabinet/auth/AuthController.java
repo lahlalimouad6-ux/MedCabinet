@@ -30,6 +30,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class AuthController {
 
     private final AuthService authService;
+    private final PasswordResetMailer passwordResetMailer;
 
     @Operation(summary = "Inscription d'un patient (connecte automatiquement)")
     @PostMapping("/register")
@@ -80,8 +81,11 @@ public class AuthController {
     @PostMapping("/forgot-password")
     public MessageResponse forgotPassword(@Valid @RequestBody ForgotPasswordRequest request) {
         authService.forgotPassword(request);
-        return new MessageResponse(
-                "Si un compte correspond à cet email, un lien de réinitialisation a été généré.");
+        // Le message dépend seulement de la configuration du serveur, jamais de l'existence du compte.
+        return new MessageResponse(passwordResetMailer.isEnabled()
+                ? "Si un compte correspond à cet email, un lien de réinitialisation valable 30 minutes vient d'y être envoyé."
+                : "Demande enregistrée. L'envoi d'emails n'est pas configuré sur ce serveur : "
+                        + "contactez l'administrateur du cabinet pour obtenir votre lien de réinitialisation.");
     }
 
     @Operation(summary = "Réinitialiser le mot de passe avec le jeton reçu")

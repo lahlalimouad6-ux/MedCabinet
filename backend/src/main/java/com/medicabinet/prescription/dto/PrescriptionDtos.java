@@ -68,7 +68,7 @@ public final class PrescriptionDtos {
                                        String doctorLicenseNumber, String recommendations,
                                        List<ItemResponse> items, String legalNotice) {
 
-        public static final String LEGAL_NOTICE = "Document généré par MediCabinet à titre de démonstration. "
+        public static final String LEGAL_NOTICE = "Document généré par MediCabinet. "
                 + "Sa validité juridique nécessite la conformité aux exigences réglementaires applicables.";
 
         public static PrescriptionResponse from(Prescription p) {

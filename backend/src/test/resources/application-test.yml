@@ -6,8 +6,6 @@ spring:
     clean-disabled: false
 
 app:
-  demo-data:
-    enabled: false
   bootstrap-admin:
     email: admin-test@medicabinet.ma
     password: AdminTest123

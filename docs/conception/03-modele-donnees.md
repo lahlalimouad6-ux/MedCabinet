@@ -276,11 +276,11 @@ erDiagram
 | `V6__create_consultations_prescriptions.sql` | `consultations`, `prescriptions`, `prescription_items` |
 | `V7__create_billing.sql` | `invoices`, `payments` |
 | `V8__create_notifications_audit.sql` | `notifications`, `audit_logs` |
-Les données **fictives** de démonstration (3 médecins, 1 secrétaire, 12 patients, environ 4 mois
-d'historique) sont insérées au démarrage en profil `dev` par `DemoDataSeeder`, une classe Java,
-plutôt que par un script SQL. Les mots de passe sont ainsi hachés avec BCrypt à l'exécution, et
-aucun hachage n'est figé dans le dépôt. Les emails sont en `@demo.medicabinet.ma` et les noms portent
-la mention « démo ». Les identifiants sont listés dans [backend/README.md](../../backend/README.md).
+Aucune donnée de démonstration n'est insérée : la base réelle `medicabinet` contient uniquement
+la ligne de paramètres du cabinet (V2) et le compte ADMIN initial, créé au premier démarrage à partir
+de `ADMIN_EMAIL` / `ADMIN_PASSWORD` (mot de passe haché avec BCrypt à l'exécution). Les médecins,
+secrétaires et patients sont saisis depuis l'application ([backend/README.md](../../backend/README.md), section 6).
+Les tests utilisent la base séparée `medicabinet_test`.
 
 > Implémentation : la base cible est **MariaDB 10.6 (XAMPP)**. Les migrations utilisent uniquement
 > une syntaxe commune à MySQL 8.0.16+ et MariaDB 10.6+. Les clés primaires ne sont pas nommées,

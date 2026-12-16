@@ -52,7 +52,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
               const Icon(Icons.lock_reset_rounded, size: 72, color: AppColors.primary),
               const SizedBox(height: 16),
               const Text(
-                'Indiquez l\'email de votre compte. Un lien de réinitialisation valable 30 minutes sera généré.',
+                'Indiquez l\'email de votre compte. Vous recevrez un lien de réinitialisation valable 30 minutes.',
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 24),
@@ -68,9 +68,9 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                   Expanded(child: Text(_sentMessage!)),
                 ])),
                 const SizedBox(height: 12),
-                const DemoBanner(
-                  text: 'Aucun serveur d\'envoi d\'email n\'est configuré pour cette démonstration : '
-                      'le jeton de réinitialisation est affiché dans la console du backend (profil dev).',
+                const InfoBanner(
+                  text: 'Ouvrez le lien reçu par email, ou collez le jeton qu\'il contient avec le bouton ci-dessous. '
+                      'Pensez à vérifier les courriers indésirables. Sans email reçu, contactez l\'administrateur du cabinet.',
                 ),
               ],
               const SizedBox(height: 16),

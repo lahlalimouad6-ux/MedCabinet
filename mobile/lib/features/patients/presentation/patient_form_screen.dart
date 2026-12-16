@@ -121,6 +121,7 @@ class _PatientFormState extends ConsumerState<_PatientForm> {
             formGap,
             DropdownButtonFormField<String?>(
               initialValue: _bloodGroup,
+              isExpanded: true,
               decoration: const InputDecoration(labelText: 'Groupe sanguin', prefixIcon: Icon(Icons.bloodtype_outlined)),
               items: [
                 const DropdownMenuItem(value: null, child: Text('Non renseigné')),

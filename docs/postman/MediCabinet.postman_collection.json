@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "MediCabinet API",
-    "description": "Collection de test de l'API MediCabinet. Lancez d'abord une requête \"Connexion ...\" : le token est enregistré automatiquement et utilisé par toutes les requêtes (authentification Bearer de la collection). Données entièrement fictives.",
+    "description": "Collection de test de l'API MediCabinet. Lancez d'abord une requête \"Connexion ...\" : le token est enregistré automatiquement et utilisé par toutes les requêtes (authentification Bearer de la collection). Renseignez d'abord les variables de la collection (onglet Variables) avec les comptes créés dans l'application. Pour tester sans toucher à la base réelle, lancez le backend en profil smoke (start-backend.cmd smoke).",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "auth": {
@@ -25,11 +25,23 @@
     },
     {
       "key": "adminPassword",
-      "value": "Admin@2026"
+      "value": ""
     },
     {
-      "key": "demoPassword",
-      "value": "Demo@2026"
+      "key": "secretaryEmail",
+      "value": ""
+    },
+    {
+      "key": "doctorEmail",
+      "value": ""
+    },
+    {
+      "key": "patientEmail",
+      "value": ""
+    },
+    {
+      "key": "userPassword",
+      "value": ""
     },
     {
       "key": "accessToken",
@@ -118,7 +130,7 @@
           ]
         },
         {
-          "name": "Connexion SECRETARY (démo)",
+          "name": "Connexion SECRETARY",
           "request": {
             "method": "POST",
             "header": [
@@ -144,7 +156,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"secretaire@demo.medicabinet.ma\",\n  \"password\": \"{{demoPassword}}\"\n}"
+              "raw": "{\n  \"email\": \"{{secretaryEmail}}\",\n  \"password\": \"{{userPassword}}\"\n}"
             }
           },
           "event": [
@@ -163,7 +175,7 @@
           ]
         },
         {
-          "name": "Connexion DOCTOR (démo)",
+          "name": "Connexion DOCTOR",
           "request": {
             "method": "POST",
             "header": [
@@ -189,7 +201,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"dr.alaoui@demo.medicabinet.ma\",\n  \"password\": \"{{demoPassword}}\"\n}"
+              "raw": "{\n  \"email\": \"{{doctorEmail}}\",\n  \"password\": \"{{userPassword}}\"\n}"
             }
           },
           "event": [
@@ -208,7 +220,7 @@
           ]
         },
         {
-          "name": "Connexion PATIENT (démo)",
+          "name": "Connexion PATIENT",
           "request": {
             "method": "POST",
             "header": [
@@ -234,7 +246,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"patient@demo.medicabinet.ma\",\n  \"password\": \"{{demoPassword}}\"\n}"
+              "raw": "{\n  \"email\": \"{{patientEmail}}\",\n  \"password\": \"{{userPassword}}\"\n}"
             }
           },
           "event": [
@@ -412,7 +424,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"currentPassword\": \"Demo@2026\",\n  \"newPassword\": \"Nouveau123\"\n}"
+              "raw": "{\n  \"currentPassword\": \"{{userPassword}}\",\n  \"newPassword\": \"Nouveau123\"\n}"
             }
           }
         },
@@ -481,13 +493,13 @@
                 "forgot-password"
               ]
             },
-            "description": "Sans SMTP configuré, le lien est écrit dans la console du backend (profil dev uniquement).",
+            "description": "Envoie le lien par email si SMTP est configuré (backend/.env). Sinon, le lien est écrit dans la console du backend (profil dev uniquement).",
             "auth": {
               "type": "noauth"
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"patient@demo.medicabinet.ma\"\n}"
+              "raw": "{\n  \"email\": \"{{patientEmail}}\"\n}"
             }
           }
         },
@@ -994,7 +1006,7 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/patients?q=Démo&page=0&size=20",
+              "raw": "{{baseUrl}}/api/patients?q=Alaoui&page=0&size=20",
               "host": [
                 "{{baseUrl}}"
               ],
@@ -1005,7 +1017,7 @@
               "query": [
                 {
                   "key": "q",
-                  "value": "Démo"
+                  "value": "Alaoui"
                 },
                 {
                   "key": "page",
@@ -2496,7 +2508,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"clinicName\": \"Cabinet MediCabinet (démonstration)\",\n  \"address\": \"Adresse fictive\",\n  \"phone\": \"0522000000\",\n  \"email\": \"contact@demo.medicabinet.ma\",\n  \"patientCancelMinHours\": 24,\n  \"defaultConsultationFee\": 250\n}"
+              "raw": "{\n  \"clinicName\": \"Cabinet MediCabinet\",\n  \"address\": \"Adresse du cabinet\",\n  \"phone\": \"0522000000\",\n  \"email\": \"contact@exemple.ma\",\n  \"patientCancelMinHours\": 24,\n  \"defaultConsultationFee\": 250\n}"
             }
           }
         },

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:printing/printing.dart';
 
 import '../../../core/widgets/feedback.dart';
+import '../../../core/widgets/legacy_material.dart';
 
 /// Aperçu d'un PDF avec impression et partage / téléchargement (menu natif « Enregistrer »).
 class PdfPreviewScreen extends StatelessWidget {
@@ -36,14 +37,16 @@ class PdfPreviewScreen extends StatelessWidget {
             ),
           ],
         ),
-        body: PdfPreview(
-          build: (_) => generate(),
-          pdfFileName: fileName,
-          canChangePageFormat: false,
-          canChangeOrientation: false,
-          canDebug: false,
-          allowSharing: true,
-          allowPrinting: true,
+        body: LegacyMaterialSurface(
+          child: PdfPreview(
+            build: (_) => generate(),
+            pdfFileName: fileName,
+            canChangePageFormat: false,
+            canChangeOrientation: false,
+            canDebug: false,
+            allowSharing: true,
+            allowPrinting: true,
+          ),
         ),
       );
 }

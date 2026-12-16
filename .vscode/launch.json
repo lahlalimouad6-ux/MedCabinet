@@ -4,6 +4,18 @@
   "version": "0.2.0",
   "configurations": [
     {
+      // Navigateur Google Chrome (aucun émulateur ni téléphone). Port fixe 5000 : c'est l'origine
+      // autorisée par le backend (CORS_ALLOWED_ORIGINS dans backend/.env).
+      "name": "MediCabinet - Chrome (web)",
+      "type": "dart",
+      "request": "launch",
+      "cwd": "mobile",
+      "program": "lib/main.dart",
+      "deviceId": "chrome",
+      "args": ["--web-port", "5000"],
+      "toolArgs": ["--dart-define=API_BASE_URL=http://localhost:8080/api"]
+    },
+    {
       // Recommandé : téléphone branché en USB. Exécuter d'abord, une fois par branchement :
       //   adb reverse tcp:8080 tcp:8080
       // Le "localhost:8080" du téléphone est alors redirigé vers le PC (aucun pare-feu ni IP à régler).

@@ -42,7 +42,7 @@ class ApiException implements Exception {
           message: 'Le serveur met trop de temps à répondre. Réessayez.',
         );
       case DioExceptionType.connectionError:
-        return const ApiException(
+        return ApiException(
           code: 'NETWORK_ERROR',
           message: 'Impossible de joindre le serveur (${Env.apiBaseUrl}). '
               'Vérifiez votre connexion et que le backend est démarré.',

@@ -57,7 +57,17 @@ app:
   password-reset:
     token-ttl: PT30M
     # Sans serveur SMTP, le lien de réinitialisation est uniquement écrit dans les logs.
-    reset-url-base: medicabinet://reset-password
+    # Lien placé dans l'email ; le jeton est ajouté en paramètre ?token=...
+    # Application web : http://localhost:5000/#/reset-password
+    reset-url-base: ${RESET_URL_BASE:http://localhost:5000/#/reset-password}
+  mail:
+    # Envoi des emails (mot de passe oublié). Désactivé tant que SMTP_HOST est vide.
+    host: ${SMTP_HOST:}
+    port: ${SMTP_PORT:587}
+    username: ${SMTP_USERNAME:}
+    password: ${SMTP_PASSWORD:}
+    from: ${SMTP_FROM:}
+    starttls: ${SMTP_STARTTLS:true}
   bootstrap-admin:
     email: ${ADMIN_EMAIL:}
     password: ${ADMIN_PASSWORD:}

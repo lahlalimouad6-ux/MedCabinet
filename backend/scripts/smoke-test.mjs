@@ -1,11 +1,16 @@
 // =====================================================================
 // MediCabinet - tests de fumée de l'API (bout en bout, serveur lancé).
-// Usage : node backend/scripts/smoke-test.mjs [http://localhost:8080]
-// Prérequis : backend démarré en profil dev (données de démonstration).
+//
+// Le serveur doit tourner en profil "smoke" : base de TEST (medicabinet_test) vidée au
+// démarrage, administrateur dédié. La base réelle du cabinet n'est jamais modifiée.
+//   1. start-backend.cmd --spring.profiles.active=smoke
+//   2. node backend/scripts/smoke-test.mjs [http://localhost:8080]
+// Le script crée lui-même ses comptes (secrétaire, médecins, patients) avant les vérifications.
 // Chaque vérification affiche OK / ÉCHEC ; code de sortie 1 si un échec.
 // =====================================================================
 const BASE = (process.argv[2] ?? 'http://localhost:8080') + '/api';
-const DEMO_PASSWORD = 'Demo@2026';
+const SMOKE_ADMIN = { email: 'admin-smoke@medicabinet.ma', password: 'AdminSmoke123' };
+const PASSWORD = 'Smoke1234';
 let failures = 0;
 let passed = 0;
 
@@ -33,7 +38,7 @@ const expectStatus = (label, res, status, code) =>
   check(label, res.status === status && (!code || res.body?.error === code),
     `-> reçu ${res.status} ${JSON.stringify(res.body)?.slice(0, 300)}`);
 
-async function login(email, password = DEMO_PASSWORD) {
+async function login(email, password = PASSWORD) {
   const res = await call('POST', '/auth/login', { body: { email, password } });
   if (res.status !== 200) throw new Error(`Connexion impossible pour ${email} : ${res.status} ${JSON.stringify(res.body)}`);
   return res.body;
@@ -57,7 +62,7 @@ console.log(`\n== MediCabinet smoke tests sur ${BASE}\n`);
 // ---------------------------------------------------------------- Authentification
 console.log('[Authentification]');
 expectStatus('Connexion invalide -> 401 INVALID_CREDENTIALS',
-  await call('POST', '/auth/login', { body: { email: 'admin@medicabinet.ma', password: 'mauvais1' } }), 401, 'INVALID_CREDENTIALS');
+  await call('POST', '/auth/login', { body: { email: SMOKE_ADMIN.email, password: 'mauvais1' } }), 401, 'INVALID_CREDENTIALS');
 expectStatus('Email inconnu -> 401 (même message)',
   await call('POST', '/auth/login', { body: { email: 'inconnu@x.ma', password: 'mauvais1' } }), 401, 'INVALID_CREDENTIALS');
 expectStatus('Sans token -> 401', await call('GET', '/patients'), 401, 'UNAUTHORIZED');
@@ -65,14 +70,47 @@ expectStatus('Token invalide -> 401 TOKEN_INVALID', await call('GET', '/patients
 expectStatus('Validation inscription -> 400 VALIDATION_ERROR',
   await call('POST', '/auth/register', { body: { email: 'pas-un-email', password: '123' } }), 400, 'VALIDATION_ERROR');
 
-const admin = await login('admin@medicabinet.ma', process.env.ADMIN_PASSWORD ?? 'Admin@2026');
-const secretary = await login('secretaire@demo.medicabinet.ma');
-const doctor = await login('dr.alaoui@demo.medicabinet.ma');
-const patient = await login('patient@demo.medicabinet.ma');
+// ---------------------------------------------------------------- Mise en place
+const unique = Date.now();
+const adminLogin = await call('POST', '/auth/login', { body: SMOKE_ADMIN });
+if (adminLogin.status !== 200) {
+  console.error('\nAdministrateur de test introuvable : lancez le backend en profil smoke '
+    + '(start-backend.cmd --spring.profiles.active=smoke). Ce script ne s\'exécute jamais sur la base réelle.\n');
+  process.exit(2);
+}
+const admin = adminLogin.body;
+console.log('\n[Mise en place : comptes créés par l\'administrateur]');
+expectStatus('ADMIN crée la secrétaire -> 201', await call('POST', '/users', { token: admin.accessToken, body: {
+  email: 'secretaire@smoke.test', password: PASSWORD, role: 'SECRETARY', firstName: 'Salma', lastName: 'Accueil', phone: '0600000001' } }), 201);
+const schedule = { schedules: [1, 2, 3, 4, 5].flatMap(day => [
+  { dayOfWeek: day, startTime: '09:00', endTime: '12:00' }, { dayOfWeek: day, startTime: '14:00', endTime: '18:00' }]) };
+for (const [email, lastName, specialty, licence, fee] of [
+  ['medecin.a@smoke.test', 'Alaoui', 'Médecine générale', `SMOKE-A-${unique}`, 250],
+  ['medecin.b@smoke.test', 'Bennani', 'Cardiologie', `SMOKE-B-${unique}`, 400]]) {
+  const created = await call('POST', '/doctors', { token: admin.accessToken, body: {
+    email, password: PASSWORD, firstName: 'Docteur', lastName, phone: '0600000002', specialty,
+    licenseNumber: licence, consultationDurationMin: 30, consultationFee: fee } });
+  expectStatus(`ADMIN crée le médecin ${lastName} -> 201`, created, 201);
+  expectStatus(`ADMIN définit ses horaires -> 200`, await call('PUT', `/doctors/${created.body.id}/schedules`, {
+    token: admin.accessToken, body: schedule }), 200);
+}
+expectStatus('Inscription du patient principal -> 201', await call('POST', '/auth/register', { body: {
+  firstName: 'Amine', lastName: 'Patient', email: 'patient@smoke.test', password: PASSWORD,
+  phone: '0611111111', birthDate: '1990-05-14', gender: 'MALE' } }), 201);
+const secretary = await login('secretaire@smoke.test');
+const doctor = await login('medecin.a@smoke.test');
+const patient = await login('patient@smoke.test');
+const otherSeed = await call('POST', '/patients', { token: secretary.accessToken, body: {
+  firstName: 'Autre', lastName: 'Patient', birthDate: '1985-03-02', gender: 'FEMALE', phone: '0622222222' } });
+const seedDay = nextWeekday(10);
+const seedSlots = (await call('GET', `/doctors/${doctor.user.doctorId}/availability?date=${seedDay}`, { token: secretary.accessToken })).body.slots;
+for (const [patientId, slot] of [[patient.user.patientId, seedSlots[0]], [otherSeed.body.id, seedSlots[1]]]) {
+  expectStatus('Rendez-vous initial -> 201', await call('POST', '/appointments', { token: secretary.accessToken,
+    body: { patientId, doctorId: doctor.user.doctorId, startAt: slot.startAt, reason: 'Rendez-vous initial' } }), 201);
+}
 check('Connexion des 4 rôles', [admin, secretary, doctor, patient].every(a => a.accessToken && a.refreshToken));
 check('GET /auth/me renvoie doctorId pour un médecin', (await call('GET', '/auth/me', { token: doctor.accessToken })).body?.doctorId != null);
 
-const unique = Date.now();
 const reg = await call('POST', '/auth/register', { body: {
   firstName: 'Test', lastName: 'Inscription', email: `inscrit.${unique}@test.ma`, password: 'Patient123',
   phone: '0612345678', birthDate: '1995-02-03', gender: 'FEMALE' } });

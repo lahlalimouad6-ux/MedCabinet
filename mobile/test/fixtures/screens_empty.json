@@ -1,0 +1,276 @@
+{
+ "ADMIN": {
+  "ids": {
+   "user": 1
+  },
+  "responses": {
+   "/auth/me": {
+    "status": 200,
+    "body": {
+     "id": 1,
+     "email": "admin-smoke@medicabinet.ma",
+     "role": "ADMIN",
+     "firstName": "Administrateur",
+     "lastName": "Cabinet",
+     "phone": null,
+     "doctorId": null,
+     "patientId": null,
+     "lastLoginAt": "2026-12-16T20:49:41.57959"
+    }
+   },
+   "/settings": {
+    "status": 200,
+    "body": {
+     "clinicName": "Cabinet MediCabinet",
+     "address": null,
+     "phone": null,
+     "email": null,
+     "patientCancelMinHours": 24,
+     "defaultConsultationFee": 250,
+     "currency": "MAD"
+    }
+   },
+   "/notifications/unread-count": {
+    "status": 200,
+    "body": {
+     "count": 0
+    }
+   },
+   "/doctors/specialties": {
+    "status": 200,
+    "body": []
+   },
+   "/appointments": {
+    "status": 200,
+    "body": {
+     "content": [],
+     "page": 0,
+     "size": 50,
+     "totalElements": 0,
+     "totalPages": 0
+    }
+   },
+   "/patients": {
+    "status": 200,
+    "body": {
+     "content": [],
+     "page": 0,
+     "size": 50,
+     "totalElements": 0,
+     "totalPages": 0
+    }
+   },
+   "/doctors": {
+    "status": 200,
+    "body": {
+     "content": [],
+     "page": 0,
+     "size": 50,
+     "totalElements": 0,
+     "totalPages": 0
+    }
+   },
+   "/invoices": {
+    "status": 200,
+    "body": {
+     "content": [],
+     "page": 0,
+     "size": 50,
+     "totalElements": 0,
+     "totalPages": 0
+    }
+   },
+   "/notifications": {
+    "status": 200,
+    "body": {
+     "content": [],
+     "page": 0,
+     "size": 50,
+     "totalElements": 0,
+     "totalPages": 0
+    }
+   },
+   "/users": {
+    "status": 200,
+    "body": {
+     "content": [
+      {
+       "id": 1,
+       "email": "admin-smoke@medicabinet.ma",
+       "role": "ADMIN",
+       "firstName": "Administrateur",
+       "lastName": "Cabinet",
+       "phone": null,
+       "enabled": true,
+       "lastLoginAt": "2026-12-16T20:49:41.57959",
+       "createdAt": "2026-12-16T20:49:40.815662"
+      }
+     ],
+     "page": 0,
+     "size": 50,
+     "totalElements": 1,
+     "totalPages": 1
+    }
+   },
+   "/consultations": {
+    "status": 403,
+    "body": {
+     "timestamp": "2026-12-16T20:49:42.3187633",
+     "status": 403,
+     "error": "FORBIDDEN",
+     "message": "Vous n'avez pas les droits nécessaires pour cette action.",
+     "path": "/api/consultations",
+     "fieldErrors": []
+    }
+   },
+   "/prescriptions": {
+    "status": 403,
+    "body": {
+     "timestamp": "2026-12-16T20:49:42.3382104",
+     "status": 403,
+     "error": "FORBIDDEN",
+     "message": "Vous n'avez pas les droits nécessaires pour cette action.",
+     "path": "/api/prescriptions",
+     "fieldErrors": []
+    }
+   },
+   "/audit-logs": {
+    "status": 200,
+    "body": {
+     "content": [
+      {
+       "id": 1,
+       "actorId": 1,
+       "actorName": "Administrateur Cabinet",
+       "actorRole": "ADMIN",
+       "action": "LOGIN",
+       "entityType": "USER",
+       "entityId": 1,
+       "details": null,
+       "ipAddress": "0:0:0:0:0:0:0:1",
+       "createdAt": "2026-12-16T20:49:41.5828"
+      }
+     ],
+     "page": 0,
+     "size": 50,
+     "totalElements": 1,
+     "totalPages": 1
+    }
+   },
+   "/dashboard/admin": {
+    "status": 200,
+    "body": {
+     "totalPatients": 0,
+     "totalDoctors": 0,
+     "totalSecretaries": 0,
+     "appointmentsToday": 0,
+     "pendingAppointments": 0,
+     "consultationsThisMonth": 0,
+     "revenueThisMonth": 0,
+     "revenueThisYear": 0,
+     "unpaidInvoices": 0,
+     "unpaidAmount": 0,
+     "monthly": [
+      {
+       "month": 1,
+       "appointments": 0,
+       "consultations": 0,
+       "revenue": 0
+      },
+      {
+       "month": 2,
+       "appointments": 0,
+       "consultations": 0,
+       "revenue": 0
+      },
+      {
+       "month": 3,
+       "appointments": 0,
+       "consultations": 0,
+       "revenue": 0
+      },
+      {
+       "month": 4,
+       "appointments": 0,
+       "consultations": 0,
+       "revenue": 0
+      },
+      {
+       "month": 5,
+       "appointments": 0,
+       "consultations": 0,
+       "revenue": 0
+      },
+      {
+       "month": 6,
+       "appointments": 0,
+       "consultations": 0,
+       "revenue": 0
+      },
+      {
+       "month": 7,
+       "appointments": 0,
+       "consultations": 0,
+       "revenue": 0
+      },
+      {
+       "month": 8,
+       "appointments": 0,
+       "consultations": 0,
+       "revenue": 0
+      },
+      {
+       "month": 9,
+       "appointments": 0,
+       "consultations": 0,
+       "revenue": 0
+      },
+      {
+       "month": 10,
+       "appointments": 0,
+       "consultations": 0,
+       "revenue": 0
+      },
+      {
+       "month": 11,
+       "appointments": 0,
+       "consultations": 0,
+       "revenue": 0
+      },
+      {
+       "month": 12,
+       "appointments": 0,
+       "consultations": 0,
+       "revenue": 0
+      }
+     ]
+    }
+   },
+   "/patients/me": {
+    "status": 403,
+    "body": {
+     "timestamp": "2026-12-16T20:49:42.4598017",
+     "status": 403,
+     "error": "FORBIDDEN",
+     "message": "Vous n'avez pas les droits nécessaires pour cette action.",
+     "path": "/api/patients/me",
+     "fieldErrors": []
+    }
+   },
+   "/users/1": {
+    "status": 200,
+    "body": {
+     "id": 1,
+     "email": "admin-smoke@medicabinet.ma",
+     "role": "ADMIN",
+     "firstName": "Administrateur",
+     "lastName": "Cabinet",
+     "phone": null,
+     "enabled": true,
+     "lastLoginAt": "2026-12-16T20:49:41.57959",
+     "createdAt": "2026-12-16T20:49:40.815662"
+    }
+   }
+  }
+ }
+}

@@ -1,9 +1,8 @@
-# Profil de développement : données de démonstration FICTIVES et logs détaillés.
+# Profil de développement : logs détaillés.
 app:
-  demo-data:
-    enabled: true
   password-reset:
-    # Aucun serveur SMTP en développement : le lien est écrit dans la console du backend.
+    # Tant qu'aucun serveur SMTP n'est configuré (SMTP_HOST vide), le lien de
+    # réinitialisation est écrit dans la console du backend. Jamais en production.
     log-link: true
 
 logging:

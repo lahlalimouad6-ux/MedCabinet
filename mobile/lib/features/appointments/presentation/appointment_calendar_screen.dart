@@ -5,6 +5,7 @@ import 'package:table_calendar/table_calendar.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/formatters.dart';
+import '../../../core/widgets/legacy_material.dart';
 import '../../../core/widgets/states.dart';
 import '../../auth/application/auth_controller.dart';
 import '../../doctors/data/doctor_repository.dart';
@@ -70,29 +71,31 @@ class _AppointmentCalendarScreenState extends ConsumerState<AppointmentCalendarS
             margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             child: Padding(
               padding: const EdgeInsets.only(bottom: 8),
-              child: TableCalendar<Appointment>(
-                locale: 'fr_FR',
-                firstDay: DateTime(2020),
-                lastDay: DateTime(DateTime.now().year + 2, 12, 31),
-                focusedDay: _focused,
-                startingDayOfWeek: StartingDayOfWeek.monday,
-                calendarFormat: _format,
-                availableCalendarFormats: const {CalendarFormat.month: 'Mois', CalendarFormat.twoWeeks: '2 sem.', CalendarFormat.week: 'Semaine'},
-                onFormatChanged: (f) => setState(() => _format = f),
-                selectedDayPredicate: (d) => isSameDay(d, _selected),
-                eventLoader: eventsOf,
-                onDaySelected: (selected, focused) => setState(() {
-                  _selected = selected;
-                  _focused = focused;
-                }),
-                onPageChanged: (focused) => setState(() => _focused = focused),
-                headerStyle: const HeaderStyle(titleCentered: true, formatButtonShowsNext: false),
-                calendarStyle: CalendarStyle(
-                  todayDecoration: BoxDecoration(color: AppColors.primary.withValues(alpha: 0.25), shape: BoxShape.circle),
-                  todayTextStyle: const TextStyle(color: AppColors.primaryDark, fontWeight: FontWeight.w700),
-                  selectedDecoration: const BoxDecoration(color: AppColors.primary, shape: BoxShape.circle),
-                  markerDecoration: const BoxDecoration(color: AppColors.accent, shape: BoxShape.circle),
-                  markersMaxCount: 3,
+              child: LegacyMaterialSurface(
+                child: TableCalendar<Appointment>(
+                  locale: 'fr_FR',
+                  firstDay: DateTime(2020),
+                  lastDay: DateTime(DateTime.now().year + 2, 12, 31),
+                  focusedDay: _focused,
+                  startingDayOfWeek: StartingDayOfWeek.monday,
+                  calendarFormat: _format,
+                  availableCalendarFormats: const {CalendarFormat.month: 'Mois', CalendarFormat.twoWeeks: '2 sem.', CalendarFormat.week: 'Semaine'},
+                  onFormatChanged: (f) => setState(() => _format = f),
+                  selectedDayPredicate: (d) => isSameDay(d, _selected),
+                  eventLoader: eventsOf,
+                  onDaySelected: (selected, focused) => setState(() {
+                    _selected = selected;
+                    _focused = focused;
+                  }),
+                  onPageChanged: (focused) => setState(() => _focused = focused),
+                  headerStyle: const HeaderStyle(titleCentered: true, formatButtonShowsNext: false),
+                  calendarStyle: CalendarStyle(
+                    todayDecoration: BoxDecoration(color: AppColors.primary.withValues(alpha: 0.25), shape: BoxShape.circle),
+                    todayTextStyle: const TextStyle(color: AppColors.primaryDark, fontWeight: FontWeight.w700),
+                    selectedDecoration: const BoxDecoration(color: AppColors.primary, shape: BoxShape.circle),
+                    markerDecoration: const BoxDecoration(color: AppColors.accent, shape: BoxShape.circle),
+                    markersMaxCount: 3,
+                  ),
                 ),
               ),
             ),
@@ -139,6 +142,7 @@ class _DoctorFilter extends ConsumerWidget {
       padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
       child: DropdownButtonFormField<int?>(
         initialValue: value,
+        isExpanded: true,
         decoration: const InputDecoration(labelText: 'Médecin', prefixIcon: Icon(Icons.medical_services_outlined)),
         items: [
           const DropdownMenuItem(value: null, child: Text('Tous les médecins')),

@@ -4,7 +4,7 @@
 
 ```mermaid
 flowchart LR
-    subgraph Mobile["Application Flutter (Android / iOS)"]
+    subgraph Mobile["Application Flutter (Web Chrome / Android / iOS)"]
         UI["Écrans Material 3"] --> ST["État : Riverpod"]
         ST --> REPO["Repositories"]
         REPO --> API["ApiClient (Dio + intercepteurs)"]
@@ -37,14 +37,14 @@ Flutter ne communique **jamais** directement avec MySQL. Le seul point d'entrée
 |---|---|---|
 | Gestion d'état Flutter | **Riverpod** (`flutter_riverpod`, sans génération de code) | Typage fort, pas de dépendance au `BuildContext`, injection de dépendances intégrée (ApiClient, repositories), facile à tester grâce aux `overrides`. Provider est plus limité pour un projet de cette taille. |
 | Modèles JSON Flutter | Fabriques `fromJson` typées écrites à la main, couvertes par des tests | `json_serializable` écarté à l'implémentation : pas d'étape `build_runner`, code lisible pendant la soutenance, désérialisation testée (`test/core/api_client_test.dart`) |
-| Composants Material | `material_ui` (Flutter 3.50 sort Material du SDK) + `MaterialUiCompatibilityBridge` | Les paquets tiers (fl_chart, table_calendar, printing) utilisent encore `package:flutter/material.dart` : le pont leur transmet thème et traductions |
+| Composants Material | `material_ui` (Flutter 3.50 sort Material du SDK) + `MaterialUiCompatibilityBridge` + `LegacyMaterialSurface` | Les paquets tiers (fl_chart, table_calendar, printing) utilisent encore `package:flutter/material.dart` : le pont leur transmet thème et traductions, et `LegacyMaterialSurface` leur fournit la surface `Material` de l'ancienne bibliothèque (sinon « No Material widget found » sur le calendrier et l'aperçu PDF) |
 | Navigation | `go_router` avec `redirect` basé sur l'état d'authentification et le rôle | Routes protégées côté client (confort), `ShellRoute` pour la barre de navigation propre à chaque rôle |
 | Génération PDF | **Côté Flutter** (`pdf` + `printing`) à partir des données renvoyées par l'API | Conforme à la stack demandée. L'autorisation reste contrôlée par le backend, qui ne renvoie les données d'une ordonnance ou d'une facture qu'à un utilisateur autorisé. |
 | Refresh token | Jeton **opaque** aléatoire (256 bits), stocké **haché SHA-256** en base, rotation à chaque usage, détection de réutilisation par « famille » | Un vol de la base ne livre pas de tokens utilisables. La réutilisation d'un token déjà consommé révoque toute la famille (vol présumé). |
 | Access token | JWT HS256, 15 min, claims `sub` (id), `role`, `email` | Sans état côté serveur. Le secret (≥ 256 bits) vient d'une variable d'environnement. |
 | Concurrence RDV | Verrou pessimiste JPA (`@Lock(PESSIMISTIC_WRITE)`) sur `doctors` puis `patients` | Voir l'analyse fonctionnelle, §4.1 |
 | Numérotation documents | Table `document_sequences` verrouillée en `FOR UPDATE` | Numéros uniques, sans trou, même sous concurrence |
-| Migrations | Flyway : `db/migration` (schéma) ; données fictives insérées par `DemoDataSeeder` (profil `dev` uniquement) | Les données de démonstration ne peuvent pas atteindre la production, et les mots de passe de démo sont hachés à l'exécution |
+| Migrations | Flyway : `db/migration` (schéma uniquement). Aucune donnée insérée hormis la ligne de paramètres du cabinet ; le compte ADMIN initial est créé par `BootstrapAdminInitializer` depuis `.env` | La base réelle ne contient que des données saisies par le cabinet. Les tests (JUnit, script de fumée en profil `smoke`) utilisent une base séparée `medicabinet_test`, vidée à chaque exécution |
 | Mapping DTO | DTO en `record` Java avec une méthode `from(entité)` | Mapping explicite et lisible, sans processeur d'annotations supplémentaire (MapStruct écarté à l'implémentation). Aucune entité JPA dans les réponses. |
 | Base de données | **MariaDB 10.6 (XAMPP)**, SQL compatible MySQL 8.0.16+ | Choix de l'utilisateur : réutiliser XAMPP. Le schéma n'utilise que des fonctions communes aux deux SGBD (CHECK, InnoDB, DATETIME(6)), donc la migration vers MySQL 8 se limite à changer `DB_URL`. |
 | Erreurs API | Format unique `ApiError` (RFC 7807 simplifiée) via `@RestControllerAdvice` | Le client Flutter traite toutes les erreurs de la même façon |
@@ -83,10 +83,10 @@ backend/
     │   └── dashboard/       # DashboardService (requêtes d'agrégation), DashboardController
     ├── main/resources/
     │   ├── application.yml          # valeurs par défaut, références ${ENV_VAR}
-    │   ├── application-dev.yml      # profil dev (logs SQL, données démo)
-    │   ├── application-test.yml
-    │   ├── db/migration/V1__init_schema.sql, V2__…
-    │   └── db/demo/R__demo_data.sql
+    │   ├── application-dev.yml      # profil dev (logs détaillés)
+    │   ├── application-prod.yml
+    │   ├── application-smoke.yml    # base de test pour scripts/smoke-test.mjs
+    │   └── db/migration/V1__create_users_and_auth.sql … V8__…
     └── test/java/com/medicabinet/   # tests unitaires, @WebMvcTest, @SpringBootTest
 ```
 
@@ -246,7 +246,8 @@ serveur. Flutter fait uniquement de la validation de formulaire pour le confort.
 
 | Environnement | `API_BASE_URL` | Commande |
 |---|---|---|
-| Émulateur Android standard | `http://10.0.2.2:8080/api` (valeur par défaut) | `flutter run` |
+| **Navigateur Google Chrome** | `http://localhost:8080/api` (valeur par défaut sur le web) | `flutter run -d chrome --web-port 5000` (port 5000 = origine autorisée par `CORS_ALLOWED_ORIGINS`) |
+| Émulateur Android standard | `http://10.0.2.2:8080/api` (valeur par défaut sur mobile) | `flutter run` |
 | Simulateur iOS | `http://localhost:8080/api` | `flutter run --dart-define=API_BASE_URL=http://localhost:8080/api` |
 | Téléphone physique (même Wi-Fi) | `http://<IP_LAN_DU_PC>:8080/api` (ex. 192.168.1.20) | `flutter run --dart-define=API_BASE_URL=http://192.168.1.20:8080/api` |
 | Production | `https://api.<domaine>/api` (HTTPS obligatoire) | `flutter build apk --dart-define=API_BASE_URL=https://…` |
@@ -264,7 +265,9 @@ Le PC doit autoriser le port 8080 dans le pare-feu Windows (procédure document�
 
 ## 6. Prérequis du poste de développement (état constaté)
 
-Vérification faite sur ce poste le 27/11/2026 :
+Vérification initiale du 27/11/2026 (avant installation). État au 16/12/2026 : JDK 21, Flutter 3.50.1,
+SDK Android en ligne de commande et XAMPP (MariaDB 10.6) installés ; le développement se fait dans VS Code,
+avec Google Chrome comme cible principale (voir mobile/README.md).
 
 | Outil | Requis | État constaté |
 |---|---|---|

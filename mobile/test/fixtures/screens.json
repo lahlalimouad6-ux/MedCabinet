@@ -1,0 +1,3789 @@
+{
+ "ADMIN": {
+  "ids": {
+   "appointment": 1,
+   "patient": 5,
+   "doctor": 2,
+   "invoice": 1,
+   "user": 2
+  },
+  "responses": {
+   "/auth/me": {
+    "status": 200,
+    "body": {
+     "id": 1,
+     "email": "admin-smoke@medicabinet.ma",
+     "role": "ADMIN",
+     "firstName": "Administrateur",
+     "lastName": "Cabinet",
+     "phone": null,
+     "doctorId": null,
+     "patientId": null,
+     "lastLoginAt": "2026-12-16T20:42:06.277526"
+    }
+   },
+   "/settings": {
+    "status": 200,
+    "body": {
+     "clinicName": "Cabinet MediCabinet",
+     "address": null,
+     "phone": null,
+     "email": null,
+     "patientCancelMinHours": 24,
+     "defaultConsultationFee": 250,
+     "currency": "MAD"
+    }
+   },
+   "/notifications/unread-count": {
+    "status": 200,
+    "body": {
+     "count": 0
+    }
+   },
+   "/doctors/specialties": {
+    "status": 200,
+    "body": [
+     "Cardiologie",
+     "Médecine générale"
+    ]
+   },
+   "/appointments": {
+    "status": 200,
+    "body": {
+     "content": [
+      {
+       "id": 1,
+       "patientId": 1,
+       "patientName": "Amine Patient",
+       "patientPhone": "0611111111",
+       "doctorId": 1,
+       "doctorName": "Dr Docteur Alaoui",
+       "specialty": "Médecine générale",
+       "startAt": "2026-12-28T09:00:00",
+       "endAt": "2026-12-28T09:30:00",
+       "reason": "Rendez-vous initial",
+       "status": "CONFIRMED",
+       "cancellationReason": null,
+       "createdAt": "2026-12-16T20:42:00.76616",
+       "consultationId": null
+      },
+      {
+       "id": 2,
+       "patientId": 2,
+       "patientName": "Autre Patient",
+       "patientPhone": "0622222222",
+       "doctorId": 1,
+       "doctorName": "Dr Docteur Alaoui",
+       "specialty": "Médecine générale",
+       "startAt": "2026-12-28T09:30:00",
+       "endAt": "2026-12-28T10:00:00",
+       "reason": "Rendez-vous initial",
+       "status": "CONFIRMED",
+       "cancellationReason": null,
+       "createdAt": "2026-12-16T20:42:00.822794",
+       "consultationId": null
+      },
+      {
+       "id": 3,
+       "patientId": 4,
+       "patientName": "Nouveau Patient-1797450117015",
+       "patientPhone": "0677889900",
+       "doctorId": 1,
+       "doctorName": "Dr Docteur Alaoui",
+       "specialty": "Médecine générale",
+       "startAt": "2027-01-05T09:00:00",
+       "endAt": "2027-01-05T09:30:00",
+       "reason": "Test de réservation",
+       "status": "CONFIRMED",
+       "cancellationReason": null,
+       "createdAt": "2026-12-16T20:42:01.655621",
+       "consultationId": null
+      },
+      {
+       "id": 4,
+       "patientId": 6,
+       "patientName": "Concurrent 1-1797450117015",
+       "patientPhone": "0600000000",
+       "doctorId": 1,
+       "doctorName": "Dr Docteur Alaoui",
+       "specialty": "Médecine générale",
+       "startAt": "2027-01-05T10:00:00",
+       "endAt": "2027-01-05T10:30:00",
+       "reason": "Course",
+       "status": "CONFIRMED",
+       "cancellationReason": null,
+       "createdAt": "2026-12-16T20:42:01.938986",
+       "consultationId": null
+      },
+      {
+       "id": 5,
+       "patientId": 1,
+       "patientName": "Amine Patient",
+       "patientPhone": "0611111111",
+       "doctorId": 1,
+       "doctorName": "Dr Docteur Alaoui",
+       "specialty": "Médecine générale",
+       "startAt": "2027-01-05T11:00:00",
+       "endAt": "2027-01-05T11:30:00",
+       "reason": "Demande en ligne",
+       "status": "COMPLETED",
+       "cancellationReason": null,
+       "createdAt": "2026-12-16T20:42:02.044671",
+       "consultationId": null
+      }
+     ],
+     "page": 0,
+     "size": 50,
+     "totalElements": 5,
+     "totalPages": 1
+    }
+   },
+   "/patients": {
+    "status": 200,
+    "body": {
+     "content": [
+      {
+       "id": 5,
+       "firstName": "Concurrent",
+       "lastName": "0-1797450117015",
+       "fullName": "Concurrent 0-1797450117015",
+       "birthDate": "1990-01-01",
+       "age": 36,
+       "gender": "FEMALE",
+       "phone": "0600000000",
+       "email": null,
+       "address": null,
+       "bloodGroup": null,
+       "emergencyContactName": null,
+       "emergencyContactPhone": null,
+       "archived": false,
+       "hasAccount": false,
+       "createdAt": "2026-12-16T20:42:01.806269"
+      },
+      {
+       "id": 6,
+       "firstName": "Concurrent",
+       "lastName": "1-1797450117015",
+       "fullName": "Concurrent 1-1797450117015",
+       "birthDate": "1990-01-01",
+       "age": 36,
+       "gender": "FEMALE",
+       "phone": "0600000000",
+       "email": null,
+       "address": null,
+       "bloodGroup": null,
+       "emergencyContactName": null,
+       "emergencyContactPhone": null,
+       "archived": false,
+       "hasAccount": false,
+       "createdAt": "2026-12-16T20:42:01.822578"
+      },
+      {
+       "id": 7,
+       "firstName": "Concurrent",
+       "lastName": "2-1797450117015",
+       "fullName": "Concurrent 2-1797450117015",
+       "birthDate": "1990-01-01",
+       "age": 36,
+       "gender": "FEMALE",
+       "phone": "0600000000",
+       "email": null,
+       "address": null,
+       "bloodGroup": null,
+       "emergencyContactName": null,
+       "emergencyContactPhone": null,
+       "archived": false,
+       "hasAccount": false,
+       "createdAt": "2026-12-16T20:42:01.83869"
+      },
+      {
+       "id": 8,
+       "firstName": "Concurrent",
+       "lastName": "3-1797450117015",
+       "fullName": "Concurrent 3-1797450117015",
+       "birthDate": "1990-01-01",
+       "age": 36,
+       "gender": "FEMALE",
+       "phone": "0600000000",
+       "email": null,
+       "address": null,
+       "bloodGroup": null,
+       "emergencyContactName": null,
+       "emergencyContactPhone": null,
+       "archived": false,
+       "hasAccount": false,
+       "createdAt": "2026-12-16T20:42:01.853756"
+      },
+      {
+       "id": 9,
+       "firstName": "Concurrent",
+       "lastName": "4-1797450117015",
+       "fullName": "Concurrent 4-1797450117015",
+       "birthDate": "1990-01-01",
+       "age": 36,
+       "gender": "FEMALE",
+       "phone": "0600000000",
+       "email": null,
+       "address": null,
+       "bloodGroup": null,
+       "emergencyContactName": null,
+       "emergencyContactPhone": null,
+       "archived": false,
+       "hasAccount": false,
+       "createdAt": "2026-12-16T20:42:01.869978"
+      },
+      {
+       "id": 10,
+       "firstName": "Concurrent",
+       "lastName": "5-1797450117015",
+       "fullName": "Concurrent 5-1797450117015",
+       "birthDate": "1990-01-01",
+       "age": 36,
+       "gender": "FEMALE",
+       "phone": "0600000000",
+       "email": null,
+       "address": null,
+       "bloodGroup": null,
+       "emergencyContactName": null,
+       "emergencyContactPhone": null,
+       "archived": false,
+       "hasAccount": false,
+       "createdAt": "2026-12-16T20:42:01.887162"
+      },
+      {
+       "id": 3,
+       "firstName": "Test",
+       "lastName": "Inscription",
+       "fullName": "Test Inscription",
+       "birthDate": "1995-02-03",
+       "age": 31,
+       "gender": "FEMALE",
+       "phone": "0612345678",
+       "email": "inscrit.1797450117015@test.ma",
+       "address": null,
+       "bloodGroup": null,
+       "emergencyContactName": null,
+       "emergencyContactPhone": null,
+       "archived": false,
+       "hasAccount": true,
+       "createdAt": "2026-12-16T20:42:01.229242"
+      },
+      {
+       "id": 1,
+       "firstName": "Amine",
+       "lastName": "Patient",
+       "fullName": "Amine Patient",
+       "birthDate": "1990-05-14",
+       "age": 36,
+       "gender": "MALE",
+       "phone": "0611111111",
+       "email": "patient@smoke.test",
+       "address": null,
+       "bloodGroup": null,
+       "emergencyContactName": null,
+       "emergencyContactPhone": null,
+       "archived": false,
+       "hasAccount": true,
+       "createdAt": "2026-12-16T20:41:59.472875"
+      },
+      {
+       "id": 2,
+       "firstName": "Autre",
+       "lastName": "Patient",
+       "fullName": "Autre Patient",
+       "birthDate": "1985-03-02",
+       "age": 41,
+       "gender": "FEMALE",
+       "phone": "0622222222",
+       "email": null,
+       "address": null,
+       "bloodGroup": null,
+       "emergencyContactName": null,
+       "emergencyContactPhone": null,
+       "archived": false,
+       "hasAccount": false,
+       "createdAt": "2026-12-16T20:42:00.651592"
+      },
+      {
+       "id": 4,
+       "firstName": "Nouveau",
+       "lastName": "Patient-1797450117015",
+       "fullName": "Nouveau Patient-1797450117015",
+       "birthDate": "1988-07-21",
+       "age": 38,
+       "gender": "MALE",
+       "phone": "0677889900",
+       "email": "nouveau.1797450117015@test.ma",
+       "address": null,
+       "bloodGroup": "B+",
+       "emergencyContactName": null,
+       "emergencyContactPhone": null,
+       "archived": false,
+       "hasAccount": false,
+       "createdAt": "2026-12-16T20:42:01.553188"
+      }
+     ],
+     "page": 0,
+     "size": 50,
+     "totalElements": 10,
+     "totalPages": 1
+    }
+   },
+   "/doctors": {
+    "status": 200,
+    "body": {
+     "content": [
+      {
+       "id": 2,
+       "userId": 4,
+       "firstName": "Docteur",
+       "lastName": "Bennani",
+       "fullName": "Dr Docteur Bennani",
+       "email": "medecin.b@smoke.test",
+       "phone": "0600000002",
+       "specialty": "Cardiologie",
+       "licenseNumber": "SMOKE-B-1797450117015",
+       "consultationDurationMin": 30,
+       "consultationFee": 400,
+       "active": true,
+       "schedules": null
+      },
+      {
+       "id": 1,
+       "userId": 3,
+       "firstName": "Docteur",
+       "lastName": "Alaoui",
+       "fullName": "Dr Docteur Alaoui",
+       "email": "medecin.a@smoke.test",
+       "phone": "0600000002",
+       "specialty": "Médecine générale",
+       "licenseNumber": "SMOKE-A-1797450117015",
+       "consultationDurationMin": 30,
+       "consultationFee": 250,
+       "active": true,
+       "schedules": null
+      }
+     ],
+     "page": 0,
+     "size": 50,
+     "totalElements": 2,
+     "totalPages": 1
+    }
+   },
+   "/invoices": {
+    "status": 200,
+    "body": {
+     "content": [
+      {
+       "id": 1,
+       "number": "FAC-2026-000001",
+       "patientId": 1,
+       "patientName": "Amine Patient",
+       "doctorId": 1,
+       "doctorName": "Dr Docteur Alaoui",
+       "consultationId": 1,
+       "invoiceDate": "2026-12-16",
+       "description": "Consultation - Demande en ligne",
+       "totalAmount": 250,
+       "paidAmount": 250,
+       "remainingAmount": 0,
+       "status": "PAID",
+       "currency": "MAD",
+       "payments": null,
+       "createdAt": "2026-12-16T20:42:02.454882"
+      }
+     ],
+     "page": 0,
+     "size": 50,
+     "totalElements": 1,
+     "totalPages": 1
+    }
+   },
+   "/notifications": {
+    "status": 200,
+    "body": {
+     "content": [],
+     "page": 0,
+     "size": 50,
+     "totalElements": 0,
+     "totalPages": 0
+    }
+   },
+   "/users": {
+    "status": 200,
+    "body": {
+     "content": [
+      {
+       "id": 2,
+       "email": "secretaire@smoke.test",
+       "role": "SECRETARY",
+       "firstName": "Salma",
+       "lastName": "Accueil",
+       "phone": "0600000001",
+       "enabled": true,
+       "lastLoginAt": "2026-12-16T20:41:59.858055",
+       "createdAt": "2026-12-16T20:41:57.901679"
+      },
+      {
+       "id": 3,
+       "email": "medecin.a@smoke.test",
+       "role": "DOCTOR",
+       "firstName": "Docteur",
+       "lastName": "Alaoui",
+       "phone": "0600000002",
+       "enabled": true,
+       "lastLoginAt": "2026-12-16T20:42:00.238189",
+       "createdAt": "2026-12-16T20:41:58.339374"
+      },
+      {
+       "id": 4,
+       "email": "medecin.b@smoke.test",
+       "role": "DOCTOR",
+       "firstName": "Docteur",
+       "lastName": "Bennani",
+       "phone": "0600000002",
+       "enabled": true,
+       "lastLoginAt": null,
+       "createdAt": "2026-12-16T20:41:59.016503"
+      },
+      {
+       "id": 1,
+       "email": "admin-smoke@medicabinet.ma",
+       "role": "ADMIN",
+       "firstName": "Administrateur",
+       "lastName": "Cabinet",
+       "phone": null,
+       "enabled": true,
+       "lastLoginAt": "2026-12-16T20:42:06.277526",
+       "createdAt": "2026-12-16T20:41:54.747997"
+      },
+      {
+       "id": 6,
+       "email": "inscrit.1797450117015@test.ma",
+       "role": "PATIENT",
+       "firstName": "Test",
+       "lastName": "Inscription",
+       "phone": "0612345678",
+       "enabled": true,
+       "lastLoginAt": "2026-12-16T20:42:01.227239",
+       "createdAt": "2026-12-16T20:42:01.227239"
+      },
+      {
+       "id": 5,
+       "email": "patient@smoke.test",
+       "role": "PATIENT",
+       "firstName": "Amine",
+       "lastName": "Patient",
+       "phone": "0611111111",
+       "enabled": true,
+       "lastLoginAt": "2026-12-16T20:42:00.609117",
+       "createdAt": "2026-12-16T20:41:59.470355"
+      },
+      {
+       "id": 7,
+       "email": "sec.1797450117015@test.ma",
+       "role": "SECRETARY",
+       "firstName": "Temp",
+       "lastName": "Secrétaire",
+       "phone": null,
+       "enabled": false,
+       "lastLoginAt": "2026-12-16T20:42:03.953105",
+       "createdAt": "2026-12-16T20:42:03.500569"
+      }
+     ],
+     "page": 0,
+     "size": 50,
+     "totalElements": 7,
+     "totalPages": 1
+    }
+   },
+   "/consultations": {
+    "status": 403,
+    "body": {
+     "timestamp": "2026-12-16T20:42:06.468506",
+     "status": 403,
+     "error": "FORBIDDEN",
+     "message": "Vous n'avez pas les droits nécessaires pour cette action.",
+     "path": "/api/consultations",
+     "fieldErrors": []
+    }
+   },
+   "/prescriptions": {
+    "status": 403,
+    "body": {
+     "timestamp": "2026-12-16T20:42:06.4803926",
+     "status": 403,
+     "error": "FORBIDDEN",
+     "message": "Vous n'avez pas les droits nécessaires pour cette action.",
+     "path": "/api/prescriptions",
+     "fieldErrors": []
+    }
+   },
+   "/audit-logs": {
+    "status": 200,
+    "body": {
+     "content": [
+      {
+       "id": 39,
+       "actorId": 1,
+       "actorName": "Administrateur Cabinet",
+       "actorRole": "ADMIN",
+       "action": "LOGIN",
+       "entityType": "USER",
+       "entityId": 1,
+       "details": null,
+       "ipAddress": "0:0:0:0:0:0:0:1",
+       "createdAt": "2026-12-16T20:42:06.278578"
+      },
+      {
+       "id": 38,
+       "actorId": 1,
+       "actorName": "Administrateur Cabinet",
+       "actorRole": "ADMIN",
+       "action": "STATUS_CHANGE",
+       "entityType": "USER",
+       "entityId": 7,
+       "details": "enabled=false",
+       "ipAddress": "0:0:0:0:0:0:0:1",
+       "createdAt": "2026-12-16T20:42:03.986228"
+      },
+      {
+       "id": 37,
+       "actorId": 7,
+       "actorName": "Temp Secrétaire",
+       "actorRole": "SECRETARY",
+       "action": "LOGIN",
+       "entityType": "USER",
+       "entityId": 7,
+       "details": null,
+       "ipAddress": "0:0:0:0:0:0:0:1",
+       "createdAt": "2026-12-16T20:42:03.954122"
+      },
+      {
+       "id": 36,
+       "actorId": 1,
+       "actorName": "Administrateur Cabinet",
+       "actorRole": "ADMIN",
+       "action": "CREATE",
+       "entityType": "USER",
+       "entityId": 7,
+       "details": "role=SECRETARY",
+       "ipAddress": "0:0:0:0:0:0:0:1",
+       "createdAt": "2026-12-16T20:42:03.503092"
+      },
+      {
+       "id": 35,
+       "actorId": 2,
+       "actorName": "Salma Accueil",
+       "actorRole": "SECRETARY",
+       "action": "PAYMENT",
+       "entityType": "INVOICE",
+       "entityId": 1,
+       "details": "montant=150.00; moyen=CARD; statut=PAID",
+       "ipAddress": "0:0:0:0:0:0:0:1",
+       "createdAt": "2026-12-16T20:42:02.582747"
+      },
+      {
+       "id": 34,
+       "actorId": 2,
+       "actorName": "Salma Accueil",
+       "actorRole": "SECRETARY",
+       "action": "PAYMENT",
+       "entityType": "INVOICE",
+       "entityId": 1,
+       "details": "montant=100.00; moyen=CASH; statut=PARTIALLY_PAID",
+       "ipAddress": "0:0:0:0:0:0:0:1",
+       "createdAt": "2026-12-16T20:42:02.500431"
+      },
+      {
+       "id": 33,
+       "actorId": 2,
+       "actorName": "Salma Accueil",
+       "actorRole": "SECRETARY",
+       "action": "CREATE",
+       "entityType": "INVOICE",
+       "entityId": 1,
+       "details": "montant=250.00; numero=FAC-2026-000001",
+       "ipAddress": "0:0:0:0:0:0:0:1",
+       "createdAt": "2026-12-16T20:42:02.456874"
+      },
+      {
+       "id": 32,
+       "actorId": 3,
+       "actorName": "Docteur Alaoui",
+       "actorRole": "DOCTOR",
+       "action": "STATUS_CHANGE",
+       "entityType": "CONSULTATION",
+       "entityId": 1,
+       "details": "to=COMPLETED",
+       "ipAddress": "0:0:0:0:0:0:0:1",
+       "createdAt": "2026-12-16T20:42:02.395525"
+      },
+      {
+       "id": 31,
+       "actorId": 3,
+       "actorName": "Docteur Alaoui",
+       "actorRole": "DOCTOR",
+       "action": "STATUS_CHANGE",
+       "entityType": "PRESCRIPTION",
+       "entityId": 1,
+       "details": "to=ISSUED",
+       "ipAddress": "0:0:0:0:0:0:0:1",
+       "createdAt": "2026-12-16T20:42:02.332853"
+      },
+      {
+       "id": 30,
+       "actorId": 3,
+       "actorName": "Docteur Alaoui",
+       "actorRole": "DOCTOR",
+       "action": "CREATE",
+       "entityType": "PRESCRIPTION",
+       "entityId": 1,
+       "details": "lignes=2; numero=ORD-2026-000001",
+       "ipAddress": "0:0:0:0:0:0:0:1",
+       "createdAt": "2026-12-16T20:42:02.273961"
+      },
+      {
+       "id": 29,
+       "actorId": 3,
+       "actorName": "Docteur Alaoui",
+       "actorRole": "DOCTOR",
+       "action": "UPDATE",
+       "entityType": "CONSULTATION",
+       "entityId": 1,
+       "details": "champs=diagnostic,traitement",
+       "ipAddress": "0:0:0:0:0:0:0:1",
+       "createdAt": "2026-12-16T20:42:02.201929"
+      },
+      {
+       "id": 28,
+       "actorId": 3,
+       "actorName": "Docteur Alaoui",
+       "actorRole": "DOCTOR",
+       "action": "CREATE",
+       "entityType": "CONSULTATION",
+       "entityId": 1,
+       "details": "patient=1; urgence=false",
+       "ipAddress": "0:0:0:0:0:0:0:1",
+       "createdAt": "2026-12-16T20:42:02.13883"
+      },
+      {
+       "id": 27,
+       "actorId": 3,
+       "actorName": "Docteur Alaoui",
+       "actorRole": "DOCTOR",
+       "action": "STATUS_CHANGE",
+       "entityType": "APPOINTMENT",
+       "entityId": 5,
+       "details": "from=PENDING; to=CONFIRMED",
+       "ipAddress": "0:0:0:0:0:0:0:1",
+       "createdAt": "2026-12-16T20:42:02.090425"
+      },
+      {
+       "id": 26,
+       "actorId": 5,
+       "actorName": "Amine Patient",
+       "actorRole": "PATIENT",
+       "action": "CREATE",
+       "entityType": "APPOINTMENT",
+       "entityId": 5,
+       "details": "status=PENDING; start=2027-01-05T11:00",
+       "ipAddress": "0:0:0:0:0:0:0:1",
+       "createdAt": "2026-12-16T20:42:02.045925"
+      },
+      {
+       "id": 25,
+       "actorId": 2,
+       "actorName": "Salma Accueil",
+       "actorRole": "SECRETARY",
+       "action": "CREATE",
+       "entityType": "APPOINTMENT",
+       "entityId": 4,
+       "details": "status=CONFIRMED; start=2027-01-05T10:00",
+       "ipAddress": "0:0:0:0:0:0:0:1",
+       "createdAt": "2026-12-16T20:42:01.943793"
+      },
+      {
+       "id": 24,
+       "actorId": 2,
+       "actorName": "Salma Accueil",
+       "actorRole": "SECRETARY",
+       "action": "CREATE",
+       "entityType": "PATIENT",
+       "entityId": 10,
+       "details": null,
+       "ipAddress": "0:0:0:0:0:0:0:1",
+       "createdAt": "2026-12-16T20:42:01.888191"
+      },
+      {
+       "id": 23,
+       "actorId": 2,
+       "actorName": "Salma Accueil",
+       "actorRole": "SECRETARY",
+       "action": "CREATE",
+       "entityType": "PATIENT",
+       "entityId": 9,
+       "details": null,
+       "ipAddress": "0:0:0:0:0:0:0:1",
+       "createdAt": "2026-12-16T20:42:01.872498"
+      },
+      {
+       "id": 22,
+       "actorId": 2,
+       "actorName": "Salma Accueil",
+       "actorRole": "SECRETARY",
+       "action": "CREATE",
+       "entityType": "PATIENT",
+       "entityId": 8,
+       "details": null,
+       "ipAddress": "0:0:0:0:0:0:0:1",
+       "createdAt": "2026-12-16T20:42:01.855759"
+      },
+      {
+       "id": 21,
+       "actorId": 2,
+       "actorName": "Salma Accueil",
+       "actorRole": "SECRETARY",
+       "action": "CREATE",
+       "entityType": "PATIENT",
+       "entityId": 7,
+       "details": null,
+       "ipAddress": "0:0:0:0:0:0:0:1",
+       "createdAt": "2026-12-16T20:42:01.839692"
+      },
+      {
+       "id": 20,
+       "actorId": 2,
+       "actorName": "Salma Accueil",
+       "actorRole": "SECRETARY",
+       "action": "CREATE",
+       "entityType": "PATIENT",
+       "entityId": 6,
+       "details": null,
+       "ipAddress": "0:0:0:0:0:0:0:1",
+       "createdAt": "2026-12-16T20:42:01.828082"
+      },
+      {
+       "id": 19,
+       "actorId": 2,
+       "actorName": "Salma Accueil",
+       "actorRole": "SECRETARY",
+       "action": "CREATE",
+       "entityType": "PATIENT",
+       "entityId": 5,
+       "details": null,
+       "ipAddress": "0:0:0:0:0:0:0:1",
+       "createdAt": "2026-12-16T20:42:01.811247"
+      },
+      {
+       "id": 18,
+       "actorId": 2,
+       "actorName": "Salma Accueil",
+       "actorRole": "SECRETARY",
+       "action": "CREATE",
+       "entityType": "APPOINTMENT",
+       "entityId": 3,
+       "details": "status=CONFIRMED; start=2027-01-05T09:00",
+       "ipAddress": "0:0:0:0:0:0:0:1",
+       "createdAt": "2026-12-16T20:42:01.657619"
+      },
+      {
+       "id": 17,
+       "actorId": 2,
+       "actorName": "Salma Accueil",
+       "actorRole": "SECRETARY",
+       "action": "CREATE",
+       "entityType": "PATIENT",
+       "entityId": 4,
+       "details": null,
+       "ipAddress": "0:0:0:0:0:0:0:1",
+       "createdAt": "2026-12-16T20:42:01.556183"
+      },
+      {
+       "id": 16,
+       "actorId": 6,
+       "actorName": "Test Inscription",
+       "actorRole": "PATIENT",
+       "action": "TOKEN_REUSE_DETECTED",
+       "entityType": "USER",
+       "entityId": 6,
+       "details": "family=4633cab5-4ff2-47ae-8fdb-0c418d414744",
+       "ipAddress": "0:0:0:0:0:0:0:1",
+       "createdAt": "2026-12-16T20:42:01.300427"
+      },
+      {
+       "id": 15,
+       "actorId": 6,
+       "actorName": "Test Inscription",
+       "actorRole": "PATIENT",
+       "action": "CREATE",
+       "entityType": "PATIENT",
+       "entityId": 3,
+       "details": "source=register",
+       "ipAddress": "0:0:0:0:0:0:0:1",
+       "createdAt": "2026-12-16T20:42:01.230245"
+      },
+      {
+       "id": 14,
+       "actorId": 2,
+       "actorName": "Salma Accueil",
+       "actorRole": "SECRETARY",
+       "action": "CREATE",
+       "entityType": "APPOINTMENT",
+       "entityId": 2,
+       "details": "status=CONFIRMED; start=2026-12-28T09:30",
+       "ipAddress": "0:0:0:0:0:0:0:1",
+       "createdAt": "2026-12-16T20:42:00.828094"
+      },
+      {
+       "id": 13,
+       "actorId": 2,
+       "actorName": "Salma Accueil",
+       "actorRole": "SECRETARY",
+       "action": "CREATE",
+       "entityType": "APPOINTMENT",
+       "entityId": 1,
+       "details": "status=CONFIRMED; start=2026-12-28T09:00",
+       "ipAddress": "0:0:0:0:0:0:0:1",
+       "createdAt": "2026-12-16T20:42:00.768159"
+      },
+      {
+       "id": 12,
+       "actorId": 2,
+       "actorName": "Salma Accueil",
+       "actorRole": "SECRETARY",
+       "action": "CREATE",
+       "entityType": "PATIENT",
+       "entityId": 2,
+       "details": null,
+       "ipAddress": "0:0:0:0:0:0:0:1",
+       "createdAt": "2026-12-16T20:42:00.654077"
+      },
+      {
+       "id": 11,
+       "actorId": 5,
+       "actorName": "Amine Patient",
+       "actorRole": "PATIENT",
+       "action": "LOGIN",
+       "entityType": "USER",
+       "entityId": 5,
+       "details": null,
+       "ipAddress": "0:0:0:0:0:0:0:1",
+       "createdAt": "2026-12-16T20:42:00.610116"
+      },
+      {
+       "id": 10,
+       "actorId": 3,
+       "actorName": "Docteur Alaoui",
+       "actorRole": "DOCTOR",
+       "action": "LOGIN",
+       "entityType": "USER",
+       "entityId": 3,
+       "details": null,
+       "ipAddress": "0:0:0:0:0:0:0:1",
+       "createdAt": "2026-12-16T20:42:00.23919"
+      },
+      {
+       "id": 9,
+       "actorId": 2,
+       "actorName": "Salma Accueil",
+       "actorRole": "SECRETARY",
+       "action": "LOGIN",
+       "entityType": "USER",
+       "entityId": 2,
+       "details": null,
+       "ipAddress": "0:0:0:0:0:0:0:1",
+       "createdAt": "2026-12-16T20:41:59.860086"
+      },
+      {
+       "id": 8,
+       "actorId": 5,
+       "actorName": "Amine Patient",
+       "actorRole": "PATIENT",
+       "action": "CREATE",
+       "entityType": "PATIENT",
+       "entityId": 1,
+       "details": "source=register",
+       "ipAddress": "0:0:0:0:0:0:0:1",
+       "createdAt": "2026-12-16T20:41:59.481501"
+      },
+      {
+       "id": 7,
+       "actorId": 1,
+       "actorName": "Administrateur Cabinet",
+       "actorRole": "ADMIN",
+       "action": "UPDATE",
+       "entityType": "DOCTOR_SCHEDULE",
+       "entityId": 2,
+       "details": "plages=10",
+       "ipAddress": "0:0:0:0:0:0:0:1",
+       "createdAt": "2026-12-16T20:41:59.066735"
+      },
+      {
+       "id": 6,
+       "actorId": 1,
+       "actorName": "Administrateur Cabinet",
+       "actorRole": "ADMIN",
+       "action": "CREATE",
+       "entityType": "DOCTOR",
+       "entityId": 2,
+       "details": null,
+       "ipAddress": "0:0:0:0:0:0:0:1",
+       "createdAt": "2026-12-16T20:41:59.019504"
+      },
+      {
+       "id": 5,
+       "actorId": 1,
+       "actorName": "Administrateur Cabinet",
+       "actorRole": "ADMIN",
+       "action": "UPDATE",
+       "entityType": "DOCTOR_SCHEDULE",
+       "entityId": 1,
+       "details": "plages=10",
+       "ipAddress": "0:0:0:0:0:0:0:1",
+       "createdAt": "2026-12-16T20:41:58.596627"
+      },
+      {
+       "id": 4,
+       "actorId": 1,
+       "actorName": "Administrateur Cabinet",
+       "actorRole": "ADMIN",
+       "action": "CREATE",
+       "entityType": "DOCTOR",
+       "entityId": 1,
+       "details": null,
+       "ipAddress": "0:0:0:0:0:0:0:1",
+       "createdAt": "2026-12-16T20:41:58.34992"
+      },
+      {
+       "id": 3,
+       "actorId": 1,
+       "actorName": "Administrateur Cabinet",
+       "actorRole": "ADMIN",
+       "action": "CREATE",
+       "entityType": "USER",
+       "entityId": 2,
+       "details": "role=SECRETARY",
+       "ipAddress": "0:0:0:0:0:0:0:1",
+       "createdAt": "2026-12-16T20:41:57.919576"
+      },
+      {
+       "id": 2,
+       "actorId": 1,
+       "actorName": "Administrateur Cabinet",
+       "actorRole": "ADMIN",
+       "action": "LOGIN",
+       "entityType": "USER",
+       "entityId": 1,
+       "details": null,
+       "ipAddress": "0:0:0:0:0:0:0:1",
+       "createdAt": "2026-12-16T20:41:57.376518"
+      },
+      {
+       "id": 1,
+       "actorId": 1,
+       "actorName": "Administrateur Cabinet",
+       "actorRole": "ADMIN",
+       "action": "LOGIN_FAILED",
+       "entityType": "USER",
+       "entityId": 1,
+       "details": null,
+       "ipAddress": "0:0:0:0:0:0:0:1",
+       "createdAt": "2026-12-16T20:41:56.011992"
+      }
+     ],
+     "page": 0,
+     "size": 50,
+     "totalElements": 39,
+     "totalPages": 1
+    }
+   },
+   "/dashboard/admin": {
+    "status": 200,
+    "body": {
+     "totalPatients": 10,
+     "totalDoctors": 2,
+     "totalSecretaries": 1,
+     "appointmentsToday": 0,
+     "pendingAppointments": 0,
+     "consultationsThisMonth": 1,
+     "revenueThisMonth": 250,
+     "revenueThisYear": 250,
+     "unpaidInvoices": 0,
+     "unpaidAmount": 0,
+     "monthly": [
+      {
+       "month": 1,
+       "appointments": 0,
+       "consultations": 0,
+       "revenue": 0
+      },
+      {
+       "month": 2,
+       "appointments": 0,
+       "consultations": 0,
+       "revenue": 0
+      },
+      {
+       "month": 3,
+       "appointments": 0,
+       "consultations": 0,
+       "revenue": 0
+      },
+      {
+       "month": 4,
+       "appointments": 0,
+       "consultations": 0,
+       "revenue": 0
+      },
+      {
+       "month": 5,
+       "appointments": 0,
+       "consultations": 0,
+       "revenue": 0
+      },
+      {
+       "month": 6,
+       "appointments": 0,
+       "consultations": 0,
+       "revenue": 0
+      },
+      {
+       "month": 7,
+       "appointments": 0,
+       "consultations": 0,
+       "revenue": 0
+      },
+      {
+       "month": 8,
+       "appointments": 0,
+       "consultations": 0,
+       "revenue": 0
+      },
+      {
+       "month": 9,
+       "appointments": 0,
+       "consultations": 0,
+       "revenue": 0
+      },
+      {
+       "month": 10,
+       "appointments": 0,
+       "consultations": 0,
+       "revenue": 0
+      },
+      {
+       "month": 11,
+       "appointments": 0,
+       "consultations": 0,
+       "revenue": 0
+      },
+      {
+       "month": 12,
+       "appointments": 2,
+       "consultations": 1,
+       "revenue": 250
+      }
+     ]
+    }
+   },
+   "/patients/me": {
+    "status": 403,
+    "body": {
+     "timestamp": "2026-12-16T20:42:06.5279934",
+     "status": 403,
+     "error": "FORBIDDEN",
+     "message": "Vous n'avez pas les droits nécessaires pour cette action.",
+     "path": "/api/patients/me",
+     "fieldErrors": []
+    }
+   },
+   "/appointments/1": {
+    "status": 200,
+    "body": {
+     "id": 1,
+     "patientId": 1,
+     "patientName": "Amine Patient",
+     "patientPhone": "0611111111",
+     "doctorId": 1,
+     "doctorName": "Dr Docteur Alaoui",
+     "specialty": "Médecine générale",
+     "startAt": "2026-12-28T09:00:00",
+     "endAt": "2026-12-28T09:30:00",
+     "reason": "Rendez-vous initial",
+     "status": "CONFIRMED",
+     "cancellationReason": null,
+     "createdAt": "2026-12-16T20:42:00.76616",
+     "consultationId": null
+    }
+   },
+   "/patients/5": {
+    "status": 200,
+    "body": {
+     "id": 5,
+     "firstName": "Concurrent",
+     "lastName": "0-1797450117015",
+     "fullName": "Concurrent 0-1797450117015",
+     "birthDate": "1990-01-01",
+     "age": 36,
+     "gender": "FEMALE",
+     "phone": "0600000000",
+     "email": null,
+     "address": null,
+     "bloodGroup": null,
+     "emergencyContactName": null,
+     "emergencyContactPhone": null,
+     "archived": false,
+     "hasAccount": false,
+     "createdAt": "2026-12-16T20:42:01.806269"
+    }
+   },
+   "/patients/5/medical-record": {
+    "status": 403,
+    "body": {
+     "timestamp": "2026-12-16T20:42:06.5543844",
+     "status": 403,
+     "error": "FORBIDDEN",
+     "message": "Vous n'avez pas les droits nécessaires pour cette action.",
+     "path": "/api/patients/5/medical-record",
+     "fieldErrors": []
+    }
+   },
+   "/doctors/2": {
+    "status": 200,
+    "body": {
+     "id": 2,
+     "userId": 4,
+     "firstName": "Docteur",
+     "lastName": "Bennani",
+     "fullName": "Dr Docteur Bennani",
+     "email": "medecin.b@smoke.test",
+     "phone": "0600000002",
+     "specialty": "Cardiologie",
+     "licenseNumber": "SMOKE-B-1797450117015",
+     "consultationDurationMin": 30,
+     "consultationFee": 400,
+     "active": true,
+     "schedules": [
+      {
+       "dayOfWeek": 1,
+       "startTime": "09:00:00",
+       "endTime": "12:00:00"
+      },
+      {
+       "dayOfWeek": 1,
+       "startTime": "14:00:00",
+       "endTime": "18:00:00"
+      },
+      {
+       "dayOfWeek": 2,
+       "startTime": "09:00:00",
+       "endTime": "12:00:00"
+      },
+      {
+       "dayOfWeek": 2,
+       "startTime": "14:00:00",
+       "endTime": "18:00:00"
+      },
+      {
+       "dayOfWeek": 3,
+       "startTime": "09:00:00",
+       "endTime": "12:00:00"
+      },
+      {
+       "dayOfWeek": 3,
+       "startTime": "14:00:00",
+       "endTime": "18:00:00"
+      },
+      {
+       "dayOfWeek": 4,
+       "startTime": "09:00:00",
+       "endTime": "12:00:00"
+      },
+      {
+       "dayOfWeek": 4,
+       "startTime": "14:00:00",
+       "endTime": "18:00:00"
+      },
+      {
+       "dayOfWeek": 5,
+       "startTime": "09:00:00",
+       "endTime": "12:00:00"
+      },
+      {
+       "dayOfWeek": 5,
+       "startTime": "14:00:00",
+       "endTime": "18:00:00"
+      }
+     ]
+    }
+   },
+   "/doctors/2/schedules": {
+    "status": 200,
+    "body": [
+     {
+      "dayOfWeek": 1,
+      "startTime": "09:00:00",
+      "endTime": "12:00:00"
+     },
+     {
+      "dayOfWeek": 1,
+      "startTime": "14:00:00",
+      "endTime": "18:00:00"
+     },
+     {
+      "dayOfWeek": 2,
+      "startTime": "09:00:00",
+      "endTime": "12:00:00"
+     },
+     {
+      "dayOfWeek": 2,
+      "startTime": "14:00:00",
+      "endTime": "18:00:00"
+     },
+     {
+      "dayOfWeek": 3,
+      "startTime": "09:00:00",
+      "endTime": "12:00:00"
+     },
+     {
+      "dayOfWeek": 3,
+      "startTime": "14:00:00",
+      "endTime": "18:00:00"
+     },
+     {
+      "dayOfWeek": 4,
+      "startTime": "09:00:00",
+      "endTime": "12:00:00"
+     },
+     {
+      "dayOfWeek": 4,
+      "startTime": "14:00:00",
+      "endTime": "18:00:00"
+     },
+     {
+      "dayOfWeek": 5,
+      "startTime": "09:00:00",
+      "endTime": "12:00:00"
+     },
+     {
+      "dayOfWeek": 5,
+      "startTime": "14:00:00",
+      "endTime": "18:00:00"
+     }
+    ]
+   },
+   "/doctors/2/unavailabilities": {
+    "status": 200,
+    "body": []
+   },
+   "/doctors/2/stats": {
+    "status": 200,
+    "body": {
+     "doctorId": 2,
+     "appointmentsToday": 0,
+     "upcomingAppointments": 0,
+     "patientsCount": 0,
+     "consultationsTotal": 0,
+     "consultationsThisMonth": 0,
+     "revenueThisMonth": 0
+    }
+   },
+   "/doctors/2/availability": {
+    "status": 200,
+    "body": {
+     "doctorId": 2,
+     "date": "2027-01-05",
+     "slotDurationMin": 30,
+     "slots": [
+      {
+       "startAt": "2027-01-05T09:00:00",
+       "endAt": "2027-01-05T09:30:00"
+      },
+      {
+       "startAt": "2027-01-05T09:30:00",
+       "endAt": "2027-01-05T10:00:00"
+      },
+      {
+       "startAt": "2027-01-05T10:00:00",
+       "endAt": "2027-01-05T10:30:00"
+      },
+      {
+       "startAt": "2027-01-05T10:30:00",
+       "endAt": "2027-01-05T11:00:00"
+      },
+      {
+       "startAt": "2027-01-05T11:00:00",
+       "endAt": "2027-01-05T11:30:00"
+      },
+      {
+       "startAt": "2027-01-05T11:30:00",
+       "endAt": "2027-01-05T12:00:00"
+      },
+      {
+       "startAt": "2027-01-05T14:00:00",
+       "endAt": "2027-01-05T14:30:00"
+      },
+      {
+       "startAt": "2027-01-05T14:30:00",
+       "endAt": "2027-01-05T15:00:00"
+      },
+      {
+       "startAt": "2027-01-05T15:00:00",
+       "endAt": "2027-01-05T15:30:00"
+      },
+      {
+       "startAt": "2027-01-05T15:30:00",
+       "endAt": "2027-01-05T16:00:00"
+      },
+      {
+       "startAt": "2027-01-05T16:00:00",
+       "endAt": "2027-01-05T16:30:00"
+      },
+      {
+       "startAt": "2027-01-05T16:30:00",
+       "endAt": "2027-01-05T17:00:00"
+      },
+      {
+       "startAt": "2027-01-05T17:00:00",
+       "endAt": "2027-01-05T17:30:00"
+      },
+      {
+       "startAt": "2027-01-05T17:30:00",
+       "endAt": "2027-01-05T18:00:00"
+      }
+     ]
+    }
+   },
+   "/invoices/1": {
+    "status": 200,
+    "body": {
+     "id": 1,
+     "number": "FAC-2026-000001",
+     "patientId": 1,
+     "patientName": "Amine Patient",
+     "doctorId": 1,
+     "doctorName": "Dr Docteur Alaoui",
+     "consultationId": 1,
+     "invoiceDate": "2026-12-16",
+     "description": "Consultation - Demande en ligne",
+     "totalAmount": 250,
+     "paidAmount": 250,
+     "remainingAmount": 0,
+     "status": "PAID",
+     "currency": "MAD",
+     "payments": [
+      {
+       "id": 1,
+       "amount": 100,
+       "method": "CASH",
+       "reference": null,
+       "paidAt": "2026-12-16T20:42:02.49605",
+       "receivedBy": "Salma Accueil"
+      },
+      {
+       "id": 2,
+       "amount": 150,
+       "method": "CARD",
+       "reference": "TPE-123",
+       "paidAt": "2026-12-16T20:42:02.581739",
+       "receivedBy": "Salma Accueil"
+      }
+     ],
+     "createdAt": "2026-12-16T20:42:02.454882"
+    }
+   },
+   "/users/2": {
+    "status": 200,
+    "body": {
+     "id": 2,
+     "email": "secretaire@smoke.test",
+     "role": "SECRETARY",
+     "firstName": "Salma",
+     "lastName": "Accueil",
+     "phone": "0600000001",
+     "enabled": true,
+     "lastLoginAt": "2026-12-16T20:41:59.858055",
+     "createdAt": "2026-12-16T20:41:57.901679"
+    }
+   }
+  }
+ },
+ "DOCTOR": {
+  "ids": {
+   "appointment": 1,
+   "patient": 6,
+   "doctor": 1,
+   "invoice": 1,
+   "consultation": 1,
+   "prescription": 1
+  },
+  "responses": {
+   "/auth/me": {
+    "status": 200,
+    "body": {
+     "id": 3,
+     "email": "medecin.a@smoke.test",
+     "role": "DOCTOR",
+     "firstName": "Docteur",
+     "lastName": "Alaoui",
+     "phone": "0600000002",
+     "doctorId": 1,
+     "patientId": null,
+     "lastLoginAt": "2026-12-16T20:42:07.274818"
+    }
+   },
+   "/settings": {
+    "status": 200,
+    "body": {
+     "clinicName": "Cabinet MediCabinet",
+     "address": null,
+     "phone": null,
+     "email": null,
+     "patientCancelMinHours": 24,
+     "defaultConsultationFee": 250,
+     "currency": "MAD"
+    }
+   },
+   "/notifications/unread-count": {
+    "status": 200,
+    "body": {
+     "count": 1
+    }
+   },
+   "/doctors/specialties": {
+    "status": 200,
+    "body": [
+     "Cardiologie",
+     "Médecine générale"
+    ]
+   },
+   "/appointments": {
+    "status": 200,
+    "body": {
+     "content": [
+      {
+       "id": 1,
+       "patientId": 1,
+       "patientName": "Amine Patient",
+       "patientPhone": "0611111111",
+       "doctorId": 1,
+       "doctorName": "Dr Docteur Alaoui",
+       "specialty": "Médecine générale",
+       "startAt": "2026-12-28T09:00:00",
+       "endAt": "2026-12-28T09:30:00",
+       "reason": "Rendez-vous initial",
+       "status": "CONFIRMED",
+       "cancellationReason": null,
+       "createdAt": "2026-12-16T20:42:00.76616",
+       "consultationId": null
+      },
+      {
+       "id": 2,
+       "patientId": 2,
+       "patientName": "Autre Patient",
+       "patientPhone": "0622222222",
+       "doctorId": 1,
+       "doctorName": "Dr Docteur Alaoui",
+       "specialty": "Médecine générale",
+       "startAt": "2026-12-28T09:30:00",
+       "endAt": "2026-12-28T10:00:00",
+       "reason": "Rendez-vous initial",
+       "status": "CONFIRMED",
+       "cancellationReason": null,
+       "createdAt": "2026-12-16T20:42:00.822794",
+       "consultationId": null
+      },
+      {
+       "id": 3,
+       "patientId": 4,
+       "patientName": "Nouveau Patient-1797450117015",
+       "patientPhone": "0677889900",
+       "doctorId": 1,
+       "doctorName": "Dr Docteur Alaoui",
+       "specialty": "Médecine générale",
+       "startAt": "2027-01-05T09:00:00",
+       "endAt": "2027-01-05T09:30:00",
+       "reason": "Test de réservation",
+       "status": "CONFIRMED",
+       "cancellationReason": null,
+       "createdAt": "2026-12-16T20:42:01.655621",
+       "consultationId": null
+      },
+      {
+       "id": 4,
+       "patientId": 6,
+       "patientName": "Concurrent 1-1797450117015",
+       "patientPhone": "0600000000",
+       "doctorId": 1,
+       "doctorName": "Dr Docteur Alaoui",
+       "specialty": "Médecine générale",
+       "startAt": "2027-01-05T10:00:00",
+       "endAt": "2027-01-05T10:30:00",
+       "reason": "Course",
+       "status": "CONFIRMED",
+       "cancellationReason": null,
+       "createdAt": "2026-12-16T20:42:01.938986",
+       "consultationId": null
+      },
+      {
+       "id": 5,
+       "patientId": 1,
+       "patientName": "Amine Patient",
+       "patientPhone": "0611111111",
+       "doctorId": 1,
+       "doctorName": "Dr Docteur Alaoui",
+       "specialty": "Médecine générale",
+       "startAt": "2027-01-05T11:00:00",
+       "endAt": "2027-01-05T11:30:00",
+       "reason": "Demande en ligne",
+       "status": "COMPLETED",
+       "cancellationReason": null,
+       "createdAt": "2026-12-16T20:42:02.044671",
+       "consultationId": null
+      }
+     ],
+     "page": 0,
+     "size": 50,
+     "totalElements": 5,
+     "totalPages": 1
+    }
+   },
+   "/patients": {
+    "status": 200,
+    "body": {
+     "content": [
+      {
+       "id": 6,
+       "firstName": "Concurrent",
+       "lastName": "1-1797450117015",
+       "fullName": "Concurrent 1-1797450117015",
+       "birthDate": "1990-01-01",
+       "age": 36,
+       "gender": "FEMALE",
+       "phone": "0600000000",
+       "email": null,
+       "address": null,
+       "bloodGroup": null,
+       "emergencyContactName": null,
+       "emergencyContactPhone": null,
+       "archived": false,
+       "hasAccount": false,
+       "createdAt": "2026-12-16T20:42:01.822578"
+      },
+      {
+       "id": 1,
+       "firstName": "Amine",
+       "lastName": "Patient",
+       "fullName": "Amine Patient",
+       "birthDate": "1990-05-14",
+       "age": 36,
+       "gender": "MALE",
+       "phone": "0611111111",
+       "email": "patient@smoke.test",
+       "address": null,
+       "bloodGroup": null,
+       "emergencyContactName": null,
+       "emergencyContactPhone": null,
+       "archived": false,
+       "hasAccount": true,
+       "createdAt": "2026-12-16T20:41:59.472875"
+      },
+      {
+       "id": 2,
+       "firstName": "Autre",
+       "lastName": "Patient",
+       "fullName": "Autre Patient",
+       "birthDate": "1985-03-02",
+       "age": 41,
+       "gender": "FEMALE",
+       "phone": "0622222222",
+       "email": null,
+       "address": null,
+       "bloodGroup": null,
+       "emergencyContactName": null,
+       "emergencyContactPhone": null,
+       "archived": false,
+       "hasAccount": false,
+       "createdAt": "2026-12-16T20:42:00.651592"
+      },
+      {
+       "id": 4,
+       "firstName": "Nouveau",
+       "lastName": "Patient-1797450117015",
+       "fullName": "Nouveau Patient-1797450117015",
+       "birthDate": "1988-07-21",
+       "age": 38,
+       "gender": "MALE",
+       "phone": "0677889900",
+       "email": "nouveau.1797450117015@test.ma",
+       "address": null,
+       "bloodGroup": "B+",
+       "emergencyContactName": null,
+       "emergencyContactPhone": null,
+       "archived": false,
+       "hasAccount": false,
+       "createdAt": "2026-12-16T20:42:01.553188"
+      }
+     ],
+     "page": 0,
+     "size": 50,
+     "totalElements": 4,
+     "totalPages": 1
+    }
+   },
+   "/doctors": {
+    "status": 200,
+    "body": {
+     "content": [
+      {
+       "id": 2,
+       "userId": 4,
+       "firstName": "Docteur",
+       "lastName": "Bennani",
+       "fullName": "Dr Docteur Bennani",
+       "email": "medecin.b@smoke.test",
+       "phone": "0600000002",
+       "specialty": "Cardiologie",
+       "licenseNumber": "SMOKE-B-1797450117015",
+       "consultationDurationMin": 30,
+       "consultationFee": 400,
+       "active": true,
+       "schedules": null
+      },
+      {
+       "id": 1,
+       "userId": 3,
+       "firstName": "Docteur",
+       "lastName": "Alaoui",
+       "fullName": "Dr Docteur Alaoui",
+       "email": "medecin.a@smoke.test",
+       "phone": "0600000002",
+       "specialty": "Médecine générale",
+       "licenseNumber": "SMOKE-A-1797450117015",
+       "consultationDurationMin": 30,
+       "consultationFee": 250,
+       "active": true,
+       "schedules": null
+      }
+     ],
+     "page": 0,
+     "size": 50,
+     "totalElements": 2,
+     "totalPages": 1
+    }
+   },
+   "/invoices": {
+    "status": 200,
+    "body": {
+     "content": [
+      {
+       "id": 1,
+       "number": "FAC-2026-000001",
+       "patientId": 1,
+       "patientName": "Amine Patient",
+       "doctorId": 1,
+       "doctorName": "Dr Docteur Alaoui",
+       "consultationId": 1,
+       "invoiceDate": "2026-12-16",
+       "description": "Consultation - Demande en ligne",
+       "totalAmount": 250,
+       "paidAmount": 250,
+       "remainingAmount": 0,
+       "status": "PAID",
+       "currency": "MAD",
+       "payments": null,
+       "createdAt": "2026-12-16T20:42:02.454882"
+      }
+     ],
+     "page": 0,
+     "size": 50,
+     "totalElements": 1,
+     "totalPages": 1
+    }
+   },
+   "/notifications": {
+    "status": 200,
+    "body": {
+     "content": [
+      {
+       "id": 3,
+       "type": "APPOINTMENT_REQUESTED",
+       "title": "Nouvelle demande de rendez-vous",
+       "message": "Amine Patient demande un rendez-vous avec Dr Docteur Alaoui le 05/01/2027 à 11:00.",
+       "relatedEntityType": "APPOINTMENT",
+       "relatedEntityId": 5,
+       "read": false,
+       "readAt": null,
+       "createdAt": "2026-12-16T20:42:02.053449"
+      }
+     ],
+     "page": 0,
+     "size": 50,
+     "totalElements": 1,
+     "totalPages": 1
+    }
+   },
+   "/users": {
+    "status": 403,
+    "body": {
+     "timestamp": "2026-12-16T20:42:07.4586987",
+     "status": 403,
+     "error": "FORBIDDEN",
+     "message": "Vous n'avez pas les droits nécessaires pour cette action.",
+     "path": "/api/users",
+     "fieldErrors": []
+    }
+   },
+   "/consultations": {
+    "status": 200,
+    "body": {
+     "content": [
+      {
+       "id": 1,
+       "patientId": 1,
+       "patientName": "Amine Patient",
+       "doctorId": 1,
+       "doctorName": "Dr Docteur Alaoui",
+       "specialty": "Médecine générale",
+       "appointmentId": 5,
+       "consultationDate": "2026-12-16T20:42:02.13657",
+       "reason": "Demande en ligne",
+       "symptoms": "Fatigue (test)",
+       "diagnosis": "Carence en fer (test)",
+       "observations": null,
+       "recommendedTreatment": "Fer oral",
+       "privateNotes": "Note privée de test",
+       "status": "COMPLETED",
+       "completedAt": "2026-12-16T20:42:02.395525",
+       "createdAt": "2026-12-16T20:42:02.137596",
+       "updatedAt": "2026-12-16T20:42:02.397523"
+      }
+     ],
+     "page": 0,
+     "size": 50,
+     "totalElements": 1,
+     "totalPages": 1
+    }
+   },
+   "/prescriptions": {
+    "status": 200,
+    "body": {
+     "content": [
+      {
+       "id": 1,
+       "number": "ORD-2026-000001",
+       "patientId": 1,
+       "patientName": "Amine Patient",
+       "doctorId": 1,
+       "doctorName": "Dr Docteur Alaoui",
+       "prescriptionDate": "2026-12-16",
+       "status": "ISSUED"
+      }
+     ],
+     "page": 0,
+     "size": 50,
+     "totalElements": 1,
+     "totalPages": 1
+    }
+   },
+   "/audit-logs": {
+    "status": 403,
+    "body": {
+     "timestamp": "2026-12-16T20:42:07.5460217",
+     "status": 403,
+     "error": "FORBIDDEN",
+     "message": "Vous n'avez pas les droits nécessaires pour cette action.",
+     "path": "/api/audit-logs",
+     "fieldErrors": []
+    }
+   },
+   "/dashboard/doctor": {
+    "status": 200,
+    "body": {
+     "appointmentsToday": 0,
+     "patientsCount": 1,
+     "consultationsThisMonth": 1,
+     "consultationsTotal": 1,
+     "todaySchedule": [],
+     "recentConsultations": [
+      {
+       "id": 1,
+       "patientId": 1,
+       "patientName": "Amine Patient",
+       "doctorId": 1,
+       "doctorName": "Dr Docteur Alaoui",
+       "specialty": "Médecine générale",
+       "appointmentId": 5,
+       "consultationDate": "2026-12-16T20:42:02.13657",
+       "reason": "Demande en ligne",
+       "symptoms": "Fatigue (test)",
+       "diagnosis": "Carence en fer (test)",
+       "observations": null,
+       "recommendedTreatment": "Fer oral",
+       "privateNotes": "Note privée de test",
+       "status": "COMPLETED",
+       "completedAt": "2026-12-16T20:42:02.395525",
+       "createdAt": "2026-12-16T20:42:02.137596",
+       "updatedAt": "2026-12-16T20:42:02.397523"
+      }
+     ],
+     "monthly": [
+      {
+       "month": 1,
+       "appointments": 0,
+       "consultations": 0,
+       "revenue": 0
+      },
+      {
+       "month": 2,
+       "appointments": 0,
+       "consultations": 0,
+       "revenue": 0
+      },
+      {
+       "month": 3,
+       "appointments": 0,
+       "consultations": 0,
+       "revenue": 0
+      },
+      {
+       "month": 4,
+       "appointments": 0,
+       "consultations": 0,
+       "revenue": 0
+      },
+      {
+       "month": 5,
+       "appointments": 0,
+       "consultations": 0,
+       "revenue": 0
+      },
+      {
+       "month": 6,
+       "appointments": 0,
+       "consultations": 0,
+       "revenue": 0
+      },
+      {
+       "month": 7,
+       "appointments": 0,
+       "consultations": 0,
+       "revenue": 0
+      },
+      {
+       "month": 8,
+       "appointments": 0,
+       "consultations": 0,
+       "revenue": 0
+      },
+      {
+       "month": 9,
+       "appointments": 0,
+       "consultations": 0,
+       "revenue": 0
+      },
+      {
+       "month": 10,
+       "appointments": 0,
+       "consultations": 0,
+       "revenue": 0
+      },
+      {
+       "month": 11,
+       "appointments": 0,
+       "consultations": 0,
+       "revenue": 0
+      },
+      {
+       "month": 12,
+       "appointments": 2,
+       "consultations": 1,
+       "revenue": 250
+      }
+     ]
+    }
+   },
+   "/patients/me": {
+    "status": 403,
+    "body": {
+     "timestamp": "2026-12-16T20:42:07.6434045",
+     "status": 403,
+     "error": "FORBIDDEN",
+     "message": "Vous n'avez pas les droits nécessaires pour cette action.",
+     "path": "/api/patients/me",
+     "fieldErrors": []
+    }
+   },
+   "/appointments/1": {
+    "status": 200,
+    "body": {
+     "id": 1,
+     "patientId": 1,
+     "patientName": "Amine Patient",
+     "patientPhone": "0611111111",
+     "doctorId": 1,
+     "doctorName": "Dr Docteur Alaoui",
+     "specialty": "Médecine générale",
+     "startAt": "2026-12-28T09:00:00",
+     "endAt": "2026-12-28T09:30:00",
+     "reason": "Rendez-vous initial",
+     "status": "CONFIRMED",
+     "cancellationReason": null,
+     "createdAt": "2026-12-16T20:42:00.76616",
+     "consultationId": null
+    }
+   },
+   "/patients/6": {
+    "status": 200,
+    "body": {
+     "id": 6,
+     "firstName": "Concurrent",
+     "lastName": "1-1797450117015",
+     "fullName": "Concurrent 1-1797450117015",
+     "birthDate": "1990-01-01",
+     "age": 36,
+     "gender": "FEMALE",
+     "phone": "0600000000",
+     "email": null,
+     "address": null,
+     "bloodGroup": null,
+     "emergencyContactName": null,
+     "emergencyContactPhone": null,
+     "archived": false,
+     "hasAccount": false,
+     "createdAt": "2026-12-16T20:42:01.822578"
+    }
+   },
+   "/patients/6/medical-record": {
+    "status": 200,
+    "body": {
+     "patientId": 6,
+     "patientName": "Concurrent 1-1797450117015",
+     "bloodGroup": null,
+     "allergies": null,
+     "chronicConditions": null,
+     "medicalHistory": null,
+     "surgicalHistory": null,
+     "familyHistory": null,
+     "currentTreatments": null,
+     "updatedAt": "2026-12-16T20:42:01.825103"
+    }
+   },
+   "/doctors/1": {
+    "status": 200,
+    "body": {
+     "id": 1,
+     "userId": 3,
+     "firstName": "Docteur",
+     "lastName": "Alaoui",
+     "fullName": "Dr Docteur Alaoui",
+     "email": "medecin.a@smoke.test",
+     "phone": "0600000002",
+     "specialty": "Médecine générale",
+     "licenseNumber": "SMOKE-A-1797450117015",
+     "consultationDurationMin": 30,
+     "consultationFee": 250,
+     "active": true,
+     "schedules": [
+      {
+       "dayOfWeek": 1,
+       "startTime": "09:00:00",
+       "endTime": "12:00:00"
+      },
+      {
+       "dayOfWeek": 1,
+       "startTime": "14:00:00",
+       "endTime": "18:00:00"
+      },
+      {
+       "dayOfWeek": 2,
+       "startTime": "09:00:00",
+       "endTime": "12:00:00"
+      },
+      {
+       "dayOfWeek": 2,
+       "startTime": "14:00:00",
+       "endTime": "18:00:00"
+      },
+      {
+       "dayOfWeek": 3,
+       "startTime": "09:00:00",
+       "endTime": "12:00:00"
+      },
+      {
+       "dayOfWeek": 3,
+       "startTime": "14:00:00",
+       "endTime": "18:00:00"
+      },
+      {
+       "dayOfWeek": 4,
+       "startTime": "09:00:00",
+       "endTime": "12:00:00"
+      },
+      {
+       "dayOfWeek": 4,
+       "startTime": "14:00:00",
+       "endTime": "18:00:00"
+      },
+      {
+       "dayOfWeek": 5,
+       "startTime": "09:00:00",
+       "endTime": "12:00:00"
+      },
+      {
+       "dayOfWeek": 5,
+       "startTime": "14:00:00",
+       "endTime": "18:00:00"
+      }
+     ]
+    }
+   },
+   "/doctors/1/schedules": {
+    "status": 200,
+    "body": [
+     {
+      "dayOfWeek": 1,
+      "startTime": "09:00:00",
+      "endTime": "12:00:00"
+     },
+     {
+      "dayOfWeek": 1,
+      "startTime": "14:00:00",
+      "endTime": "18:00:00"
+     },
+     {
+      "dayOfWeek": 2,
+      "startTime": "09:00:00",
+      "endTime": "12:00:00"
+     },
+     {
+      "dayOfWeek": 2,
+      "startTime": "14:00:00",
+      "endTime": "18:00:00"
+     },
+     {
+      "dayOfWeek": 3,
+      "startTime": "09:00:00",
+      "endTime": "12:00:00"
+     },
+     {
+      "dayOfWeek": 3,
+      "startTime": "14:00:00",
+      "endTime": "18:00:00"
+     },
+     {
+      "dayOfWeek": 4,
+      "startTime": "09:00:00",
+      "endTime": "12:00:00"
+     },
+     {
+      "dayOfWeek": 4,
+      "startTime": "14:00:00",
+      "endTime": "18:00:00"
+     },
+     {
+      "dayOfWeek": 5,
+      "startTime": "09:00:00",
+      "endTime": "12:00:00"
+     },
+     {
+      "dayOfWeek": 5,
+      "startTime": "14:00:00",
+      "endTime": "18:00:00"
+     }
+    ]
+   },
+   "/doctors/1/unavailabilities": {
+    "status": 200,
+    "body": []
+   },
+   "/doctors/1/stats": {
+    "status": 200,
+    "body": {
+     "doctorId": 1,
+     "appointmentsToday": 0,
+     "upcomingAppointments": 4,
+     "patientsCount": 1,
+     "consultationsTotal": 1,
+     "consultationsThisMonth": 1,
+     "revenueThisMonth": 250
+    }
+   },
+   "/doctors/1/availability": {
+    "status": 200,
+    "body": {
+     "doctorId": 1,
+     "date": "2027-01-05",
+     "slotDurationMin": 30,
+     "slots": [
+      {
+       "startAt": "2027-01-05T09:30:00",
+       "endAt": "2027-01-05T10:00:00"
+      },
+      {
+       "startAt": "2027-01-05T10:30:00",
+       "endAt": "2027-01-05T11:00:00"
+      },
+      {
+       "startAt": "2027-01-05T11:00:00",
+       "endAt": "2027-01-05T11:30:00"
+      },
+      {
+       "startAt": "2027-01-05T11:30:00",
+       "endAt": "2027-01-05T12:00:00"
+      },
+      {
+       "startAt": "2027-01-05T14:00:00",
+       "endAt": "2027-01-05T14:30:00"
+      },
+      {
+       "startAt": "2027-01-05T14:30:00",
+       "endAt": "2027-01-05T15:00:00"
+      },
+      {
+       "startAt": "2027-01-05T15:00:00",
+       "endAt": "2027-01-05T15:30:00"
+      },
+      {
+       "startAt": "2027-01-05T15:30:00",
+       "endAt": "2027-01-05T16:00:00"
+      },
+      {
+       "startAt": "2027-01-05T16:00:00",
+       "endAt": "2027-01-05T16:30:00"
+      },
+      {
+       "startAt": "2027-01-05T16:30:00",
+       "endAt": "2027-01-05T17:00:00"
+      },
+      {
+       "startAt": "2027-01-05T17:00:00",
+       "endAt": "2027-01-05T17:30:00"
+      },
+      {
+       "startAt": "2027-01-05T17:30:00",
+       "endAt": "2027-01-05T18:00:00"
+      }
+     ]
+    }
+   },
+   "/invoices/1": {
+    "status": 200,
+    "body": {
+     "id": 1,
+     "number": "FAC-2026-000001",
+     "patientId": 1,
+     "patientName": "Amine Patient",
+     "doctorId": 1,
+     "doctorName": "Dr Docteur Alaoui",
+     "consultationId": 1,
+     "invoiceDate": "2026-12-16",
+     "description": "Consultation - Demande en ligne",
+     "totalAmount": 250,
+     "paidAmount": 250,
+     "remainingAmount": 0,
+     "status": "PAID",
+     "currency": "MAD",
+     "payments": [
+      {
+       "id": 1,
+       "amount": 100,
+       "method": "CASH",
+       "reference": null,
+       "paidAt": "2026-12-16T20:42:02.49605",
+       "receivedBy": "Salma Accueil"
+      },
+      {
+       "id": 2,
+       "amount": 150,
+       "method": "CARD",
+       "reference": "TPE-123",
+       "paidAt": "2026-12-16T20:42:02.581739",
+       "receivedBy": "Salma Accueil"
+      }
+     ],
+     "createdAt": "2026-12-16T20:42:02.454882"
+    }
+   },
+   "/consultations/1": {
+    "status": 200,
+    "body": {
+     "id": 1,
+     "patientId": 1,
+     "patientName": "Amine Patient",
+     "doctorId": 1,
+     "doctorName": "Dr Docteur Alaoui",
+     "specialty": "Médecine générale",
+     "appointmentId": 5,
+     "consultationDate": "2026-12-16T20:42:02.13657",
+     "reason": "Demande en ligne",
+     "symptoms": "Fatigue (test)",
+     "diagnosis": "Carence en fer (test)",
+     "observations": null,
+     "recommendedTreatment": "Fer oral",
+     "privateNotes": "Note privée de test",
+     "status": "COMPLETED",
+     "completedAt": "2026-12-16T20:42:02.395525",
+     "createdAt": "2026-12-16T20:42:02.137596",
+     "updatedAt": "2026-12-16T20:42:02.397523"
+    }
+   },
+   "/prescriptions/1": {
+    "status": 200,
+    "body": {
+     "id": 1,
+     "number": "ORD-2026-000001",
+     "status": "ISSUED",
+     "prescriptionDate": "2026-12-16",
+     "issuedAt": "2026-12-16T20:42:02.331845",
+     "consultationId": 1,
+     "diagnosis": "Carence en fer (test)",
+     "patientId": 1,
+     "patientName": "Amine Patient",
+     "patientBirthDate": "1990-05-14",
+     "doctorId": 1,
+     "doctorName": "Dr Docteur Alaoui",
+     "doctorSpecialty": "Médecine générale",
+     "doctorLicenseNumber": "SMOKE-A-1797450117015",
+     "recommendations": "Contrôle dans 1 mois",
+     "items": [
+      {
+       "id": 1,
+       "position": 1,
+       "medicationName": "Fer 80 mg",
+       "dosage": "1 comprimé",
+       "frequency": "1 fois par jour",
+       "duration": "30 jours",
+       "instructions": null
+      },
+      {
+       "id": 2,
+       "position": 2,
+       "medicationName": "Vitamine C",
+       "dosage": "500 mg",
+       "frequency": "1 fois par jour",
+       "duration": "30 jours",
+       "instructions": "Le matin"
+      }
+     ],
+     "legalNotice": "Document généré par MediCabinet. Sa validité juridique nécessite la conformité aux exigences réglementaires applicables."
+    }
+   }
+  }
+ },
+ "SECRETARY": {
+  "ids": {
+   "appointment": 1,
+   "patient": 5,
+   "doctor": 2,
+   "invoice": 1
+  },
+  "responses": {
+   "/auth/me": {
+    "status": 200,
+    "body": {
+     "id": 2,
+     "email": "secretaire@smoke.test",
+     "role": "SECRETARY",
+     "firstName": "Salma",
+     "lastName": "Accueil",
+     "phone": "0600000001",
+     "doctorId": null,
+     "patientId": null,
+     "lastLoginAt": "2026-12-16T20:42:08.337522"
+    }
+   },
+   "/settings": {
+    "status": 200,
+    "body": {
+     "clinicName": "Cabinet MediCabinet",
+     "address": null,
+     "phone": null,
+     "email": null,
+     "patientCancelMinHours": 24,
+     "defaultConsultationFee": 250,
+     "currency": "MAD"
+    }
+   },
+   "/notifications/unread-count": {
+    "status": 200,
+    "body": {
+     "count": 1
+    }
+   },
+   "/doctors/specialties": {
+    "status": 200,
+    "body": [
+     "Cardiologie",
+     "Médecine générale"
+    ]
+   },
+   "/appointments": {
+    "status": 200,
+    "body": {
+     "content": [
+      {
+       "id": 1,
+       "patientId": 1,
+       "patientName": "Amine Patient",
+       "patientPhone": "0611111111",
+       "doctorId": 1,
+       "doctorName": "Dr Docteur Alaoui",
+       "specialty": "Médecine générale",
+       "startAt": "2026-12-28T09:00:00",
+       "endAt": "2026-12-28T09:30:00",
+       "reason": "Rendez-vous initial",
+       "status": "CONFIRMED",
+       "cancellationReason": null,
+       "createdAt": "2026-12-16T20:42:00.76616",
+       "consultationId": null
+      },
+      {
+       "id": 2,
+       "patientId": 2,
+       "patientName": "Autre Patient",
+       "patientPhone": "0622222222",
+       "doctorId": 1,
+       "doctorName": "Dr Docteur Alaoui",
+       "specialty": "Médecine générale",
+       "startAt": "2026-12-28T09:30:00",
+       "endAt": "2026-12-28T10:00:00",
+       "reason": "Rendez-vous initial",
+       "status": "CONFIRMED",
+       "cancellationReason": null,
+       "createdAt": "2026-12-16T20:42:00.822794",
+       "consultationId": null
+      },
+      {
+       "id": 3,
+       "patientId": 4,
+       "patientName": "Nouveau Patient-1797450117015",
+       "patientPhone": "0677889900",
+       "doctorId": 1,
+       "doctorName": "Dr Docteur Alaoui",
+       "specialty": "Médecine générale",
+       "startAt": "2027-01-05T09:00:00",
+       "endAt": "2027-01-05T09:30:00",
+       "reason": "Test de réservation",
+       "status": "CONFIRMED",
+       "cancellationReason": null,
+       "createdAt": "2026-12-16T20:42:01.655621",
+       "consultationId": null
+      },
+      {
+       "id": 4,
+       "patientId": 6,
+       "patientName": "Concurrent 1-1797450117015",
+       "patientPhone": "0600000000",
+       "doctorId": 1,
+       "doctorName": "Dr Docteur Alaoui",
+       "specialty": "Médecine générale",
+       "startAt": "2027-01-05T10:00:00",
+       "endAt": "2027-01-05T10:30:00",
+       "reason": "Course",
+       "status": "CONFIRMED",
+       "cancellationReason": null,
+       "createdAt": "2026-12-16T20:42:01.938986",
+       "consultationId": null
+      },
+      {
+       "id": 5,
+       "patientId": 1,
+       "patientName": "Amine Patient",
+       "patientPhone": "0611111111",
+       "doctorId": 1,
+       "doctorName": "Dr Docteur Alaoui",
+       "specialty": "Médecine générale",
+       "startAt": "2027-01-05T11:00:00",
+       "endAt": "2027-01-05T11:30:00",
+       "reason": "Demande en ligne",
+       "status": "COMPLETED",
+       "cancellationReason": null,
+       "createdAt": "2026-12-16T20:42:02.044671",
+       "consultationId": null
+      }
+     ],
+     "page": 0,
+     "size": 50,
+     "totalElements": 5,
+     "totalPages": 1
+    }
+   },
+   "/patients": {
+    "status": 200,
+    "body": {
+     "content": [
+      {
+       "id": 5,
+       "firstName": "Concurrent",
+       "lastName": "0-1797450117015",
+       "fullName": "Concurrent 0-1797450117015",
+       "birthDate": "1990-01-01",
+       "age": 36,
+       "gender": "FEMALE",
+       "phone": "0600000000",
+       "email": null,
+       "address": null,
+       "bloodGroup": null,
+       "emergencyContactName": null,
+       "emergencyContactPhone": null,
+       "archived": false,
+       "hasAccount": false,
+       "createdAt": "2026-12-16T20:42:01.806269"
+      },
+      {
+       "id": 6,
+       "firstName": "Concurrent",
+       "lastName": "1-1797450117015",
+       "fullName": "Concurrent 1-1797450117015",
+       "birthDate": "1990-01-01",
+       "age": 36,
+       "gender": "FEMALE",
+       "phone": "0600000000",
+       "email": null,
+       "address": null,
+       "bloodGroup": null,
+       "emergencyContactName": null,
+       "emergencyContactPhone": null,
+       "archived": false,
+       "hasAccount": false,
+       "createdAt": "2026-12-16T20:42:01.822578"
+      },
+      {
+       "id": 7,
+       "firstName": "Concurrent",
+       "lastName": "2-1797450117015",
+       "fullName": "Concurrent 2-1797450117015",
+       "birthDate": "1990-01-01",
+       "age": 36,
+       "gender": "FEMALE",
+       "phone": "0600000000",
+       "email": null,
+       "address": null,
+       "bloodGroup": null,
+       "emergencyContactName": null,
+       "emergencyContactPhone": null,
+       "archived": false,
+       "hasAccount": false,
+       "createdAt": "2026-12-16T20:42:01.83869"
+      },
+      {
+       "id": 8,
+       "firstName": "Concurrent",
+       "lastName": "3-1797450117015",
+       "fullName": "Concurrent 3-1797450117015",
+       "birthDate": "1990-01-01",
+       "age": 36,
+       "gender": "FEMALE",
+       "phone": "0600000000",
+       "email": null,
+       "address": null,
+       "bloodGroup": null,
+       "emergencyContactName": null,
+       "emergencyContactPhone": null,
+       "archived": false,
+       "hasAccount": false,
+       "createdAt": "2026-12-16T20:42:01.853756"
+      },
+      {
+       "id": 9,
+       "firstName": "Concurrent",
+       "lastName": "4-1797450117015",
+       "fullName": "Concurrent 4-1797450117015",
+       "birthDate": "1990-01-01",
+       "age": 36,
+       "gender": "FEMALE",
+       "phone": "0600000000",
+       "email": null,
+       "address": null,
+       "bloodGroup": null,
+       "emergencyContactName": null,
+       "emergencyContactPhone": null,
+       "archived": false,
+       "hasAccount": false,
+       "createdAt": "2026-12-16T20:42:01.869978"
+      },
+      {
+       "id": 10,
+       "firstName": "Concurrent",
+       "lastName": "5-1797450117015",
+       "fullName": "Concurrent 5-1797450117015",
+       "birthDate": "1990-01-01",
+       "age": 36,
+       "gender": "FEMALE",
+       "phone": "0600000000",
+       "email": null,
+       "address": null,
+       "bloodGroup": null,
+       "emergencyContactName": null,
+       "emergencyContactPhone": null,
+       "archived": false,
+       "hasAccount": false,
+       "createdAt": "2026-12-16T20:42:01.887162"
+      },
+      {
+       "id": 3,
+       "firstName": "Test",
+       "lastName": "Inscription",
+       "fullName": "Test Inscription",
+       "birthDate": "1995-02-03",
+       "age": 31,
+       "gender": "FEMALE",
+       "phone": "0612345678",
+       "email": "inscrit.1797450117015@test.ma",
+       "address": null,
+       "bloodGroup": null,
+       "emergencyContactName": null,
+       "emergencyContactPhone": null,
+       "archived": false,
+       "hasAccount": true,
+       "createdAt": "2026-12-16T20:42:01.229242"
+      },
+      {
+       "id": 1,
+       "firstName": "Amine",
+       "lastName": "Patient",
+       "fullName": "Amine Patient",
+       "birthDate": "1990-05-14",
+       "age": 36,
+       "gender": "MALE",
+       "phone": "0611111111",
+       "email": "patient@smoke.test",
+       "address": null,
+       "bloodGroup": null,
+       "emergencyContactName": null,
+       "emergencyContactPhone": null,
+       "archived": false,
+       "hasAccount": true,
+       "createdAt": "2026-12-16T20:41:59.472875"
+      },
+      {
+       "id": 2,
+       "firstName": "Autre",
+       "lastName": "Patient",
+       "fullName": "Autre Patient",
+       "birthDate": "1985-03-02",
+       "age": 41,
+       "gender": "FEMALE",
+       "phone": "0622222222",
+       "email": null,
+       "address": null,
+       "bloodGroup": null,
+       "emergencyContactName": null,
+       "emergencyContactPhone": null,
+       "archived": false,
+       "hasAccount": false,
+       "createdAt": "2026-12-16T20:42:00.651592"
+      },
+      {
+       "id": 4,
+       "firstName": "Nouveau",
+       "lastName": "Patient-1797450117015",
+       "fullName": "Nouveau Patient-1797450117015",
+       "birthDate": "1988-07-21",
+       "age": 38,
+       "gender": "MALE",
+       "phone": "0677889900",
+       "email": "nouveau.1797450117015@test.ma",
+       "address": null,
+       "bloodGroup": "B+",
+       "emergencyContactName": null,
+       "emergencyContactPhone": null,
+       "archived": false,
+       "hasAccount": false,
+       "createdAt": "2026-12-16T20:42:01.553188"
+      }
+     ],
+     "page": 0,
+     "size": 50,
+     "totalElements": 10,
+     "totalPages": 1
+    }
+   },
+   "/doctors": {
+    "status": 200,
+    "body": {
+     "content": [
+      {
+       "id": 2,
+       "userId": 4,
+       "firstName": "Docteur",
+       "lastName": "Bennani",
+       "fullName": "Dr Docteur Bennani",
+       "email": "medecin.b@smoke.test",
+       "phone": "0600000002",
+       "specialty": "Cardiologie",
+       "licenseNumber": "SMOKE-B-1797450117015",
+       "consultationDurationMin": 30,
+       "consultationFee": 400,
+       "active": true,
+       "schedules": null
+      },
+      {
+       "id": 1,
+       "userId": 3,
+       "firstName": "Docteur",
+       "lastName": "Alaoui",
+       "fullName": "Dr Docteur Alaoui",
+       "email": "medecin.a@smoke.test",
+       "phone": "0600000002",
+       "specialty": "Médecine générale",
+       "licenseNumber": "SMOKE-A-1797450117015",
+       "consultationDurationMin": 30,
+       "consultationFee": 250,
+       "active": true,
+       "schedules": null
+      }
+     ],
+     "page": 0,
+     "size": 50,
+     "totalElements": 2,
+     "totalPages": 1
+    }
+   },
+   "/invoices": {
+    "status": 200,
+    "body": {
+     "content": [
+      {
+       "id": 1,
+       "number": "FAC-2026-000001",
+       "patientId": 1,
+       "patientName": "Amine Patient",
+       "doctorId": 1,
+       "doctorName": "Dr Docteur Alaoui",
+       "consultationId": 1,
+       "invoiceDate": "2026-12-16",
+       "description": "Consultation - Demande en ligne",
+       "totalAmount": 250,
+       "paidAmount": 250,
+       "remainingAmount": 0,
+       "status": "PAID",
+       "currency": "MAD",
+       "payments": null,
+       "createdAt": "2026-12-16T20:42:02.454882"
+      }
+     ],
+     "page": 0,
+     "size": 50,
+     "totalElements": 1,
+     "totalPages": 1
+    }
+   },
+   "/notifications": {
+    "status": 200,
+    "body": {
+     "content": [
+      {
+       "id": 2,
+       "type": "APPOINTMENT_REQUESTED",
+       "title": "Nouvelle demande de rendez-vous",
+       "message": "Amine Patient demande un rendez-vous avec Dr Docteur Alaoui le 05/01/2027 à 11:00.",
+       "relatedEntityType": "APPOINTMENT",
+       "relatedEntityId": 5,
+       "read": false,
+       "readAt": null,
+       "createdAt": "2026-12-16T20:42:02.052439"
+      }
+     ],
+     "page": 0,
+     "size": 50,
+     "totalElements": 1,
+     "totalPages": 1
+    }
+   },
+   "/users": {
+    "status": 403,
+    "body": {
+     "timestamp": "2026-12-16T20:42:08.5102938",
+     "status": 403,
+     "error": "FORBIDDEN",
+     "message": "Vous n'avez pas les droits nécessaires pour cette action.",
+     "path": "/api/users",
+     "fieldErrors": []
+    }
+   },
+   "/consultations": {
+    "status": 403,
+    "body": {
+     "timestamp": "2026-12-16T20:42:08.5201622",
+     "status": 403,
+     "error": "FORBIDDEN",
+     "message": "Vous n'avez pas les droits nécessaires pour cette action.",
+     "path": "/api/consultations",
+     "fieldErrors": []
+    }
+   },
+   "/prescriptions": {
+    "status": 403,
+    "body": {
+     "timestamp": "2026-12-16T20:42:08.5301794",
+     "status": 403,
+     "error": "FORBIDDEN",
+     "message": "Vous n'avez pas les droits nécessaires pour cette action.",
+     "path": "/api/prescriptions",
+     "fieldErrors": []
+    }
+   },
+   "/audit-logs": {
+    "status": 403,
+    "body": {
+     "timestamp": "2026-12-16T20:42:08.5367216",
+     "status": 403,
+     "error": "FORBIDDEN",
+     "message": "Vous n'avez pas les droits nécessaires pour cette action.",
+     "path": "/api/audit-logs",
+     "fieldErrors": []
+    }
+   },
+   "/dashboard/secretary": {
+    "status": 200,
+    "body": {
+     "appointmentsToday": 0,
+     "pendingAppointments": 0,
+     "newPatientsThisMonth": 10,
+     "unpaidInvoices": 0,
+     "unpaidAmount": 0,
+     "todayAppointments": []
+    }
+   },
+   "/patients/me": {
+    "status": 403,
+    "body": {
+     "timestamp": "2026-12-16T20:42:08.5686261",
+     "status": 403,
+     "error": "FORBIDDEN",
+     "message": "Vous n'avez pas les droits nécessaires pour cette action.",
+     "path": "/api/patients/me",
+     "fieldErrors": []
+    }
+   },
+   "/appointments/1": {
+    "status": 200,
+    "body": {
+     "id": 1,
+     "patientId": 1,
+     "patientName": "Amine Patient",
+     "patientPhone": "0611111111",
+     "doctorId": 1,
+     "doctorName": "Dr Docteur Alaoui",
+     "specialty": "Médecine générale",
+     "startAt": "2026-12-28T09:00:00",
+     "endAt": "2026-12-28T09:30:00",
+     "reason": "Rendez-vous initial",
+     "status": "CONFIRMED",
+     "cancellationReason": null,
+     "createdAt": "2026-12-16T20:42:00.76616",
+     "consultationId": null
+    }
+   },
+   "/patients/5": {
+    "status": 200,
+    "body": {
+     "id": 5,
+     "firstName": "Concurrent",
+     "lastName": "0-1797450117015",
+     "fullName": "Concurrent 0-1797450117015",
+     "birthDate": "1990-01-01",
+     "age": 36,
+     "gender": "FEMALE",
+     "phone": "0600000000",
+     "email": null,
+     "address": null,
+     "bloodGroup": null,
+     "emergencyContactName": null,
+     "emergencyContactPhone": null,
+     "archived": false,
+     "hasAccount": false,
+     "createdAt": "2026-12-16T20:42:01.806269"
+    }
+   },
+   "/patients/5/medical-record": {
+    "status": 403,
+    "body": {
+     "timestamp": "2026-12-16T20:42:08.6005336",
+     "status": 403,
+     "error": "FORBIDDEN",
+     "message": "Vous n'avez pas les droits nécessaires pour cette action.",
+     "path": "/api/patients/5/medical-record",
+     "fieldErrors": []
+    }
+   },
+   "/doctors/2": {
+    "status": 200,
+    "body": {
+     "id": 2,
+     "userId": 4,
+     "firstName": "Docteur",
+     "lastName": "Bennani",
+     "fullName": "Dr Docteur Bennani",
+     "email": "medecin.b@smoke.test",
+     "phone": "0600000002",
+     "specialty": "Cardiologie",
+     "licenseNumber": "SMOKE-B-1797450117015",
+     "consultationDurationMin": 30,
+     "consultationFee": 400,
+     "active": true,
+     "schedules": [
+      {
+       "dayOfWeek": 1,
+       "startTime": "09:00:00",
+       "endTime": "12:00:00"
+      },
+      {
+       "dayOfWeek": 1,
+       "startTime": "14:00:00",
+       "endTime": "18:00:00"
+      },
+      {
+       "dayOfWeek": 2,
+       "startTime": "09:00:00",
+       "endTime": "12:00:00"
+      },
+      {
+       "dayOfWeek": 2,
+       "startTime": "14:00:00",
+       "endTime": "18:00:00"
+      },
+      {
+       "dayOfWeek": 3,
+       "startTime": "09:00:00",
+       "endTime": "12:00:00"
+      },
+      {
+       "dayOfWeek": 3,
+       "startTime": "14:00:00",
+       "endTime": "18:00:00"
+      },
+      {
+       "dayOfWeek": 4,
+       "startTime": "09:00:00",
+       "endTime": "12:00:00"
+      },
+      {
+       "dayOfWeek": 4,
+       "startTime": "14:00:00",
+       "endTime": "18:00:00"
+      },
+      {
+       "dayOfWeek": 5,
+       "startTime": "09:00:00",
+       "endTime": "12:00:00"
+      },
+      {
+       "dayOfWeek": 5,
+       "startTime": "14:00:00",
+       "endTime": "18:00:00"
+      }
+     ]
+    }
+   },
+   "/doctors/2/schedules": {
+    "status": 200,
+    "body": [
+     {
+      "dayOfWeek": 1,
+      "startTime": "09:00:00",
+      "endTime": "12:00:00"
+     },
+     {
+      "dayOfWeek": 1,
+      "startTime": "14:00:00",
+      "endTime": "18:00:00"
+     },
+     {
+      "dayOfWeek": 2,
+      "startTime": "09:00:00",
+      "endTime": "12:00:00"
+     },
+     {
+      "dayOfWeek": 2,
+      "startTime": "14:00:00",
+      "endTime": "18:00:00"
+     },
+     {
+      "dayOfWeek": 3,
+      "startTime": "09:00:00",
+      "endTime": "12:00:00"
+     },
+     {
+      "dayOfWeek": 3,
+      "startTime": "14:00:00",
+      "endTime": "18:00:00"
+     },
+     {
+      "dayOfWeek": 4,
+      "startTime": "09:00:00",
+      "endTime": "12:00:00"
+     },
+     {
+      "dayOfWeek": 4,
+      "startTime": "14:00:00",
+      "endTime": "18:00:00"
+     },
+     {
+      "dayOfWeek": 5,
+      "startTime": "09:00:00",
+      "endTime": "12:00:00"
+     },
+     {
+      "dayOfWeek": 5,
+      "startTime": "14:00:00",
+      "endTime": "18:00:00"
+     }
+    ]
+   },
+   "/doctors/2/unavailabilities": {
+    "status": 200,
+    "body": []
+   },
+   "/doctors/2/stats": {
+    "status": 403,
+    "body": {
+     "timestamp": "2026-12-16T20:42:08.6484088",
+     "status": 403,
+     "error": "FORBIDDEN",
+     "message": "Vous n'avez pas les droits nécessaires pour cette action.",
+     "path": "/api/doctors/2/stats",
+     "fieldErrors": []
+    }
+   },
+   "/doctors/2/availability": {
+    "status": 200,
+    "body": {
+     "doctorId": 2,
+     "date": "2027-01-05",
+     "slotDurationMin": 30,
+     "slots": [
+      {
+       "startAt": "2027-01-05T09:00:00",
+       "endAt": "2027-01-05T09:30:00"
+      },
+      {
+       "startAt": "2027-01-05T09:30:00",
+       "endAt": "2027-01-05T10:00:00"
+      },
+      {
+       "startAt": "2027-01-05T10:00:00",
+       "endAt": "2027-01-05T10:30:00"
+      },
+      {
+       "startAt": "2027-01-05T10:30:00",
+       "endAt": "2027-01-05T11:00:00"
+      },
+      {
+       "startAt": "2027-01-05T11:00:00",
+       "endAt": "2027-01-05T11:30:00"
+      },
+      {
+       "startAt": "2027-01-05T11:30:00",
+       "endAt": "2027-01-05T12:00:00"
+      },
+      {
+       "startAt": "2027-01-05T14:00:00",
+       "endAt": "2027-01-05T14:30:00"
+      },
+      {
+       "startAt": "2027-01-05T14:30:00",
+       "endAt": "2027-01-05T15:00:00"
+      },
+      {
+       "startAt": "2027-01-05T15:00:00",
+       "endAt": "2027-01-05T15:30:00"
+      },
+      {
+       "startAt": "2027-01-05T15:30:00",
+       "endAt": "2027-01-05T16:00:00"
+      },
+      {
+       "startAt": "2027-01-05T16:00:00",
+       "endAt": "2027-01-05T16:30:00"
+      },
+      {
+       "startAt": "2027-01-05T16:30:00",
+       "endAt": "2027-01-05T17:00:00"
+      },
+      {
+       "startAt": "2027-01-05T17:00:00",
+       "endAt": "2027-01-05T17:30:00"
+      },
+      {
+       "startAt": "2027-01-05T17:30:00",
+       "endAt": "2027-01-05T18:00:00"
+      }
+     ]
+    }
+   },
+   "/invoices/1": {
+    "status": 200,
+    "body": {
+     "id": 1,
+     "number": "FAC-2026-000001",
+     "patientId": 1,
+     "patientName": "Amine Patient",
+     "doctorId": 1,
+     "doctorName": "Dr Docteur Alaoui",
+     "consultationId": 1,
+     "invoiceDate": "2026-12-16",
+     "description": "Consultation - Demande en ligne",
+     "totalAmount": 250,
+     "paidAmount": 250,
+     "remainingAmount": 0,
+     "status": "PAID",
+     "currency": "MAD",
+     "payments": [
+      {
+       "id": 1,
+       "amount": 100,
+       "method": "CASH",
+       "reference": null,
+       "paidAt": "2026-12-16T20:42:02.49605",
+       "receivedBy": "Salma Accueil"
+      },
+      {
+       "id": 2,
+       "amount": 150,
+       "method": "CARD",
+       "reference": "TPE-123",
+       "paidAt": "2026-12-16T20:42:02.581739",
+       "receivedBy": "Salma Accueil"
+      }
+     ],
+     "createdAt": "2026-12-16T20:42:02.454882"
+    }
+   }
+  }
+ },
+ "PATIENT": {
+  "ids": {
+   "appointment": 1,
+   "patient": 1,
+   "doctor": 2,
+   "invoice": 1,
+   "consultation": 1,
+   "prescription": 1
+  },
+  "responses": {
+   "/auth/me": {
+    "status": 200,
+    "body": {
+     "id": 5,
+     "email": "patient@smoke.test",
+     "role": "PATIENT",
+     "firstName": "Amine",
+     "lastName": "Patient",
+     "phone": "0611111111",
+     "doctorId": null,
+     "patientId": 1,
+     "lastLoginAt": "2026-12-16T20:42:09.481013"
+    }
+   },
+   "/settings": {
+    "status": 200,
+    "body": {
+     "clinicName": "Cabinet MediCabinet",
+     "address": null,
+     "phone": null,
+     "email": null,
+     "patientCancelMinHours": 24,
+     "defaultConsultationFee": 250,
+     "currency": "MAD"
+    }
+   },
+   "/notifications/unread-count": {
+    "status": 200,
+    "body": {
+     "count": 0
+    }
+   },
+   "/doctors/specialties": {
+    "status": 200,
+    "body": [
+     "Cardiologie",
+     "Médecine générale"
+    ]
+   },
+   "/appointments": {
+    "status": 200,
+    "body": {
+     "content": [
+      {
+       "id": 1,
+       "patientId": 1,
+       "patientName": "Amine Patient",
+       "patientPhone": "0611111111",
+       "doctorId": 1,
+       "doctorName": "Dr Docteur Alaoui",
+       "specialty": "Médecine générale",
+       "startAt": "2026-12-28T09:00:00",
+       "endAt": "2026-12-28T09:30:00",
+       "reason": "Rendez-vous initial",
+       "status": "CONFIRMED",
+       "cancellationReason": null,
+       "createdAt": "2026-12-16T20:42:00.76616",
+       "consultationId": null
+      },
+      {
+       "id": 5,
+       "patientId": 1,
+       "patientName": "Amine Patient",
+       "patientPhone": "0611111111",
+       "doctorId": 1,
+       "doctorName": "Dr Docteur Alaoui",
+       "specialty": "Médecine générale",
+       "startAt": "2027-01-05T11:00:00",
+       "endAt": "2027-01-05T11:30:00",
+       "reason": "Demande en ligne",
+       "status": "COMPLETED",
+       "cancellationReason": null,
+       "createdAt": "2026-12-16T20:42:02.044671",
+       "consultationId": null
+      }
+     ],
+     "page": 0,
+     "size": 50,
+     "totalElements": 2,
+     "totalPages": 1
+    }
+   },
+   "/patients": {
+    "status": 403,
+    "body": {
+     "timestamp": "2026-12-16T20:42:09.5474732",
+     "status": 403,
+     "error": "FORBIDDEN",
+     "message": "Vous n'avez pas les droits nécessaires pour cette action.",
+     "path": "/api/patients",
+     "fieldErrors": []
+    }
+   },
+   "/doctors": {
+    "status": 200,
+    "body": {
+     "content": [
+      {
+       "id": 2,
+       "userId": 4,
+       "firstName": "Docteur",
+       "lastName": "Bennani",
+       "fullName": "Dr Docteur Bennani",
+       "email": "medecin.b@smoke.test",
+       "phone": "0600000002",
+       "specialty": "Cardiologie",
+       "licenseNumber": "SMOKE-B-1797450117015",
+       "consultationDurationMin": 30,
+       "consultationFee": 400,
+       "active": true,
+       "schedules": null
+      },
+      {
+       "id": 1,
+       "userId": 3,
+       "firstName": "Docteur",
+       "lastName": "Alaoui",
+       "fullName": "Dr Docteur Alaoui",
+       "email": "medecin.a@smoke.test",
+       "phone": "0600000002",
+       "specialty": "Médecine générale",
+       "licenseNumber": "SMOKE-A-1797450117015",
+       "consultationDurationMin": 30,
+       "consultationFee": 250,
+       "active": true,
+       "schedules": null
+      }
+     ],
+     "page": 0,
+     "size": 50,
+     "totalElements": 2,
+     "totalPages": 1
+    }
+   },
+   "/invoices": {
+    "status": 200,
+    "body": {
+     "content": [
+      {
+       "id": 1,
+       "number": "FAC-2026-000001",
+       "patientId": 1,
+       "patientName": "Amine Patient",
+       "doctorId": 1,
+       "doctorName": "Dr Docteur Alaoui",
+       "consultationId": 1,
+       "invoiceDate": "2026-12-16",
+       "description": "Consultation - Demande en ligne",
+       "totalAmount": 250,
+       "paidAmount": 250,
+       "remainingAmount": 0,
+       "status": "PAID",
+       "currency": "MAD",
+       "payments": null,
+       "createdAt": "2026-12-16T20:42:02.454882"
+      }
+     ],
+     "page": 0,
+     "size": 50,
+     "totalElements": 1,
+     "totalPages": 1
+    }
+   },
+   "/notifications": {
+    "status": 200,
+    "body": {
+     "content": [
+      {
+       "id": 6,
+       "type": "INVOICE_AVAILABLE",
+       "title": "Facture disponible",
+       "message": "Votre facture FAC-2026-000001 d'un montant de 250.00 DH est disponible.",
+       "relatedEntityType": "INVOICE",
+       "relatedEntityId": 1,
+       "read": true,
+       "readAt": "2026-12-16T20:42:02.939932",
+       "createdAt": "2026-12-16T20:42:02.461876"
+      },
+      {
+       "id": 5,
+       "type": "PRESCRIPTION_ISSUED",
+       "title": "Nouvelle ordonnance",
+       "message": "Votre ordonnance ORD-2026-000001 rédigée par Dr Docteur Alaoui est disponible.",
+       "relatedEntityType": "PRESCRIPTION",
+       "relatedEntityId": 1,
+       "read": true,
+       "readAt": "2026-12-16T20:42:02.939932",
+       "createdAt": "2026-12-16T20:42:02.334652"
+      },
+      {
+       "id": 4,
+       "type": "APPOINTMENT_CONFIRMED",
+       "title": "Rendez-vous confirmé",
+       "message": "Votre rendez-vous avec Dr Docteur Alaoui le 05/01/2027 à 11:00 est confirmé.",
+       "relatedEntityType": "APPOINTMENT",
+       "relatedEntityId": 5,
+       "read": true,
+       "readAt": "2026-12-16T20:42:02.939932",
+       "createdAt": "2026-12-16T20:42:02.093974"
+      },
+      {
+       "id": 1,
+       "type": "APPOINTMENT_CONFIRMED",
+       "title": "Rendez-vous confirmé",
+       "message": "Votre rendez-vous avec Dr Docteur Alaoui est confirmé pour le 28/12/2026 à 09:00.",
+       "relatedEntityType": "APPOINTMENT",
+       "relatedEntityId": 1,
+       "read": true,
+       "readAt": "2026-12-16T20:42:02.939932",
+       "createdAt": "2026-12-16T20:42:00.776679"
+      }
+     ],
+     "page": 0,
+     "size": 50,
+     "totalElements": 4,
+     "totalPages": 1
+    }
+   },
+   "/users": {
+    "status": 403,
+    "body": {
+     "timestamp": "2026-12-16T20:42:09.5960758",
+     "status": 403,
+     "error": "FORBIDDEN",
+     "message": "Vous n'avez pas les droits nécessaires pour cette action.",
+     "path": "/api/users",
+     "fieldErrors": []
+    }
+   },
+   "/consultations": {
+    "status": 200,
+    "body": {
+     "content": [
+      {
+       "id": 1,
+       "patientId": 1,
+       "patientName": "Amine Patient",
+       "doctorId": 1,
+       "doctorName": "Dr Docteur Alaoui",
+       "specialty": "Médecine générale",
+       "appointmentId": 5,
+       "consultationDate": "2026-12-16T20:42:02.13657",
+       "reason": "Demande en ligne",
+       "symptoms": "Fatigue (test)",
+       "diagnosis": "Carence en fer (test)",
+       "observations": null,
+       "recommendedTreatment": "Fer oral",
+       "privateNotes": null,
+       "status": "COMPLETED",
+       "completedAt": "2026-12-16T20:42:02.395525",
+       "createdAt": "2026-12-16T20:42:02.137596",
+       "updatedAt": "2026-12-16T20:42:02.397523"
+      }
+     ],
+     "page": 0,
+     "size": 50,
+     "totalElements": 1,
+     "totalPages": 1
+    }
+   },
+   "/prescriptions": {
+    "status": 200,
+    "body": {
+     "content": [
+      {
+       "id": 1,
+       "number": "ORD-2026-000001",
+       "patientId": 1,
+       "patientName": "Amine Patient",
+       "doctorId": 1,
+       "doctorName": "Dr Docteur Alaoui",
+       "prescriptionDate": "2026-12-16",
+       "status": "ISSUED"
+      }
+     ],
+     "page": 0,
+     "size": 50,
+     "totalElements": 1,
+     "totalPages": 1
+    }
+   },
+   "/audit-logs": {
+    "status": 403,
+    "body": {
+     "timestamp": "2026-12-16T20:42:09.6490868",
+     "status": 403,
+     "error": "FORBIDDEN",
+     "message": "Vous n'avez pas les droits nécessaires pour cette action.",
+     "path": "/api/audit-logs",
+     "fieldErrors": []
+    }
+   },
+   "/dashboard/patient": {
+    "status": 200,
+    "body": {
+     "nextAppointment": {
+      "id": 1,
+      "patientId": 1,
+      "patientName": "Amine Patient",
+      "patientPhone": "0611111111",
+      "doctorId": 1,
+      "doctorName": "Dr Docteur Alaoui",
+      "specialty": "Médecine générale",
+      "startAt": "2026-12-28T09:00:00",
+      "endAt": "2026-12-28T09:30:00",
+      "reason": "Rendez-vous initial",
+      "status": "CONFIRMED",
+      "cancellationReason": null,
+      "createdAt": "2026-12-16T20:42:00.76616",
+      "consultationId": null
+     },
+     "totalAppointments": 2,
+     "latestPrescriptions": [
+      {
+       "id": 1,
+       "number": "ORD-2026-000001",
+       "patientId": 1,
+       "patientName": "Amine Patient",
+       "doctorId": 1,
+       "doctorName": "Dr Docteur Alaoui",
+       "prescriptionDate": "2026-12-16",
+       "status": "ISSUED"
+      }
+     ],
+     "totalInvoices": 1,
+     "unpaidInvoices": 0,
+     "unpaidAmount": 0
+    }
+   },
+   "/patients/me": {
+    "status": 200,
+    "body": {
+     "id": 1,
+     "firstName": "Amine",
+     "lastName": "Patient",
+     "fullName": "Amine Patient",
+     "birthDate": "1990-05-14",
+     "age": 36,
+     "gender": "MALE",
+     "phone": "0611111111",
+     "email": "patient@smoke.test",
+     "address": null,
+     "bloodGroup": null,
+     "emergencyContactName": null,
+     "emergencyContactPhone": null,
+     "archived": false,
+     "hasAccount": true,
+     "createdAt": "2026-12-16T20:41:59.472875"
+    }
+   },
+   "/appointments/1": {
+    "status": 200,
+    "body": {
+     "id": 1,
+     "patientId": 1,
+     "patientName": "Amine Patient",
+     "patientPhone": "0611111111",
+     "doctorId": 1,
+     "doctorName": "Dr Docteur Alaoui",
+     "specialty": "Médecine générale",
+     "startAt": "2026-12-28T09:00:00",
+     "endAt": "2026-12-28T09:30:00",
+     "reason": "Rendez-vous initial",
+     "status": "CONFIRMED",
+     "cancellationReason": null,
+     "createdAt": "2026-12-16T20:42:00.76616",
+     "consultationId": null
+    }
+   },
+   "/patients/1": {
+    "status": 200,
+    "body": {
+     "id": 1,
+     "firstName": "Amine",
+     "lastName": "Patient",
+     "fullName": "Amine Patient",
+     "birthDate": "1990-05-14",
+     "age": 36,
+     "gender": "MALE",
+     "phone": "0611111111",
+     "email": "patient@smoke.test",
+     "address": null,
+     "bloodGroup": null,
+     "emergencyContactName": null,
+     "emergencyContactPhone": null,
+     "archived": false,
+     "hasAccount": true,
+     "createdAt": "2026-12-16T20:41:59.472875"
+    }
+   },
+   "/patients/1/medical-record": {
+    "status": 200,
+    "body": {
+     "patientId": 1,
+     "patientName": "Amine Patient",
+     "bloodGroup": null,
+     "allergies": null,
+     "chronicConditions": null,
+     "medicalHistory": null,
+     "surgicalHistory": null,
+     "familyHistory": null,
+     "currentTreatments": null,
+     "updatedAt": "2026-12-16T20:41:59.479965"
+    }
+   },
+   "/doctors/2": {
+    "status": 200,
+    "body": {
+     "id": 2,
+     "userId": 4,
+     "firstName": "Docteur",
+     "lastName": "Bennani",
+     "fullName": "Dr Docteur Bennani",
+     "email": "medecin.b@smoke.test",
+     "phone": "0600000002",
+     "specialty": "Cardiologie",
+     "licenseNumber": "SMOKE-B-1797450117015",
+     "consultationDurationMin": 30,
+     "consultationFee": 400,
+     "active": true,
+     "schedules": [
+      {
+       "dayOfWeek": 1,
+       "startTime": "09:00:00",
+       "endTime": "12:00:00"
+      },
+      {
+       "dayOfWeek": 1,
+       "startTime": "14:00:00",
+       "endTime": "18:00:00"
+      },
+      {
+       "dayOfWeek": 2,
+       "startTime": "09:00:00",
+       "endTime": "12:00:00"
+      },
+      {
+       "dayOfWeek": 2,
+       "startTime": "14:00:00",
+       "endTime": "18:00:00"
+      },
+      {
+       "dayOfWeek": 3,
+       "startTime": "09:00:00",
+       "endTime": "12:00:00"
+      },
+      {
+       "dayOfWeek": 3,
+       "startTime": "14:00:00",
+       "endTime": "18:00:00"
+      },
+      {
+       "dayOfWeek": 4,
+       "startTime": "09:00:00",
+       "endTime": "12:00:00"
+      },
+      {
+       "dayOfWeek": 4,
+       "startTime": "14:00:00",
+       "endTime": "18:00:00"
+      },
+      {
+       "dayOfWeek": 5,
+       "startTime": "09:00:00",
+       "endTime": "12:00:00"
+      },
+      {
+       "dayOfWeek": 5,
+       "startTime": "14:00:00",
+       "endTime": "18:00:00"
+      }
+     ]
+    }
+   },
+   "/doctors/2/schedules": {
+    "status": 200,
+    "body": [
+     {
+      "dayOfWeek": 1,
+      "startTime": "09:00:00",
+      "endTime": "12:00:00"
+     },
+     {
+      "dayOfWeek": 1,
+      "startTime": "14:00:00",
+      "endTime": "18:00:00"
+     },
+     {
+      "dayOfWeek": 2,
+      "startTime": "09:00:00",
+      "endTime": "12:00:00"
+     },
+     {
+      "dayOfWeek": 2,
+      "startTime": "14:00:00",
+      "endTime": "18:00:00"
+     },
+     {
+      "dayOfWeek": 3,
+      "startTime": "09:00:00",
+      "endTime": "12:00:00"
+     },
+     {
+      "dayOfWeek": 3,
+      "startTime": "14:00:00",
+      "endTime": "18:00:00"
+     },
+     {
+      "dayOfWeek": 4,
+      "startTime": "09:00:00",
+      "endTime": "12:00:00"
+     },
+     {
+      "dayOfWeek": 4,
+      "startTime": "14:00:00",
+      "endTime": "18:00:00"
+     },
+     {
+      "dayOfWeek": 5,
+      "startTime": "09:00:00",
+      "endTime": "12:00:00"
+     },
+     {
+      "dayOfWeek": 5,
+      "startTime": "14:00:00",
+      "endTime": "18:00:00"
+     }
+    ]
+   },
+   "/doctors/2/unavailabilities": {
+    "status": 403,
+    "body": {
+     "timestamp": "2026-12-16T20:42:09.785437",
+     "status": 403,
+     "error": "FORBIDDEN",
+     "message": "Vous n'avez pas les droits nécessaires pour cette action.",
+     "path": "/api/doctors/2/unavailabilities",
+     "fieldErrors": []
+    }
+   },
+   "/doctors/2/stats": {
+    "status": 403,
+    "body": {
+     "timestamp": "2026-12-16T20:42:09.7966711",
+     "status": 403,
+     "error": "FORBIDDEN",
+     "message": "Vous n'avez pas les droits nécessaires pour cette action.",
+     "path": "/api/doctors/2/stats",
+     "fieldErrors": []
+    }
+   },
+   "/doctors/2/availability": {
+    "status": 200,
+    "body": {
+     "doctorId": 2,
+     "date": "2027-01-05",
+     "slotDurationMin": 30,
+     "slots": [
+      {
+       "startAt": "2027-01-05T09:00:00",
+       "endAt": "2027-01-05T09:30:00"
+      },
+      {
+       "startAt": "2027-01-05T09:30:00",
+       "endAt": "2027-01-05T10:00:00"
+      },
+      {
+       "startAt": "2027-01-05T10:00:00",
+       "endAt": "2027-01-05T10:30:00"
+      },
+      {
+       "startAt": "2027-01-05T10:30:00",
+       "endAt": "2027-01-05T11:00:00"
+      },
+      {
+       "startAt": "2027-01-05T11:00:00",
+       "endAt": "2027-01-05T11:30:00"
+      },
+      {
+       "startAt": "2027-01-05T11:30:00",
+       "endAt": "2027-01-05T12:00:00"
+      },
+      {
+       "startAt": "2027-01-05T14:00:00",
+       "endAt": "2027-01-05T14:30:00"
+      },
+      {
+       "startAt": "2027-01-05T14:30:00",
+       "endAt": "2027-01-05T15:00:00"
+      },
+      {
+       "startAt": "2027-01-05T15:00:00",
+       "endAt": "2027-01-05T15:30:00"
+      },
+      {
+       "startAt": "2027-01-05T15:30:00",
+       "endAt": "2027-01-05T16:00:00"
+      },
+      {
+       "startAt": "2027-01-05T16:00:00",
+       "endAt": "2027-01-05T16:30:00"
+      },
+      {
+       "startAt": "2027-01-05T16:30:00",
+       "endAt": "2027-01-05T17:00:00"
+      },
+      {
+       "startAt": "2027-01-05T17:00:00",
+       "endAt": "2027-01-05T17:30:00"
+      },
+      {
+       "startAt": "2027-01-05T17:30:00",
+       "endAt": "2027-01-05T18:00:00"
+      }
+     ]
+    }
+   },
+   "/invoices/1": {
+    "status": 200,
+    "body": {
+     "id": 1,
+     "number": "FAC-2026-000001",
+     "patientId": 1,
+     "patientName": "Amine Patient",
+     "doctorId": 1,
+     "doctorName": "Dr Docteur Alaoui",
+     "consultationId": 1,
+     "invoiceDate": "2026-12-16",
+     "description": "Consultation - Demande en ligne",
+     "totalAmount": 250,
+     "paidAmount": 250,
+     "remainingAmount": 0,
+     "status": "PAID",
+     "currency": "MAD",
+     "payments": [
+      {
+       "id": 1,
+       "amount": 100,
+       "method": "CASH",
+       "reference": null,
+       "paidAt": "2026-12-16T20:42:02.49605",
+       "receivedBy": "Salma Accueil"
+      },
+      {
+       "id": 2,
+       "amount": 150,
+       "method": "CARD",
+       "reference": "TPE-123",
+       "paidAt": "2026-12-16T20:42:02.581739",
+       "receivedBy": "Salma Accueil"
+      }
+     ],
+     "createdAt": "2026-12-16T20:42:02.454882"
+    }
+   },
+   "/consultations/1": {
+    "status": 200,
+    "body": {
+     "id": 1,
+     "patientId": 1,
+     "patientName": "Amine Patient",
+     "doctorId": 1,
+     "doctorName": "Dr Docteur Alaoui",
+     "specialty": "Médecine générale",
+     "appointmentId": 5,
+     "consultationDate": "2026-12-16T20:42:02.13657",
+     "reason": "Demande en ligne",
+     "symptoms": "Fatigue (test)",
+     "diagnosis": "Carence en fer (test)",
+     "observations": null,
+     "recommendedTreatment": "Fer oral",
+     "privateNotes": null,
+     "status": "COMPLETED",
+     "completedAt": "2026-12-16T20:42:02.395525",
+     "createdAt": "2026-12-16T20:42:02.137596",
+     "updatedAt": "2026-12-16T20:42:02.397523"
+    }
+   },
+   "/prescriptions/1": {
+    "status": 200,
+    "body": {
+     "id": 1,
+     "number": "ORD-2026-000001",
+     "status": "ISSUED",
+     "prescriptionDate": "2026-12-16",
+     "issuedAt": "2026-12-16T20:42:02.331845",
+     "consultationId": 1,
+     "diagnosis": "Carence en fer (test)",
+     "patientId": 1,
+     "patientName": "Amine Patient",
+     "patientBirthDate": "1990-05-14",
+     "doctorId": 1,
+     "doctorName": "Dr Docteur Alaoui",
+     "doctorSpecialty": "Médecine générale",
+     "doctorLicenseNumber": "SMOKE-A-1797450117015",
+     "recommendations": "Contrôle dans 1 mois",
+     "items": [
+      {
+       "id": 1,
+       "position": 1,
+       "medicationName": "Fer 80 mg",
+       "dosage": "1 comprimé",
+       "frequency": "1 fois par jour",
+       "duration": "30 jours",
+       "instructions": null
+      },
+      {
+       "id": 2,
+       "position": 2,
+       "medicationName": "Vitamine C",
+       "dosage": "500 mg",
+       "frequency": "1 fois par jour",
+       "duration": "30 jours",
+       "instructions": "Le matin"
+      }
+     ],
+     "legalNotice": "Document généré par MediCabinet. Sa validité juridique nécessite la conformité aux exigences réglementaires applicables."
+    }
+   }
+  }
+ }
+}

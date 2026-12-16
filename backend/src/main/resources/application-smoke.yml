@@ -1,0 +1,18 @@
+# Profil "smoke" : serveur pour les tests de bout en bout (scripts/smoke-test.mjs).
+# Base de TEST vidée et recréée à chaque démarrage (SmokeProfileConfig) : la base réelle
+# "medicabinet" n'est jamais touchée. Lancement : start-backend.cmd --spring.profiles.active=smoke
+spring:
+  datasource:
+    url: ${TEST_DB_URL:jdbc:mariadb://localhost:3306/medicabinet_test}
+  flyway:
+    clean-disabled: false
+
+app:
+  bootstrap-admin:
+    email: admin-smoke@medicabinet.ma
+    password: AdminSmoke123
+  password-reset:
+    log-link: false
+  mail:
+    # Jamais d'email réel pendant les tests de bout en bout.
+    host: ""

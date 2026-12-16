@@ -24,7 +24,7 @@ public class OpenApiConfig {
                         .title("MediCabinet API")
                         .version("1.0.0")
                         .description("API REST de gestion de cabinet médical. "
-                                + "Données de démonstration entièrement fictives."))
+                                + "Authentification : POST /api/auth/login, puis bouton Authorize avec l'accessToken."))
                 .addSecurityItem(new SecurityRequirement().addList(BEARER))
                 .components(new Components().addSecuritySchemes(BEARER, new SecurityScheme()
                         .type(SecurityScheme.Type.HTTP)

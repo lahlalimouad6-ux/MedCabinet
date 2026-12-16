@@ -103,6 +103,7 @@ class _InvoiceFormScreenState extends ConsumerState<InvoiceFormScreen> {
             formGap,
             DropdownButtonFormField<int?>(
               initialValue: _doctorId,
+              isExpanded: true,
               decoration: const InputDecoration(labelText: 'Médecin (facultatif)', prefixIcon: Icon(Icons.medical_services_outlined)),
               items: [
                 const DropdownMenuItem(value: null, child: Text('Aucun')),

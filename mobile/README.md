@@ -1,7 +1,8 @@
 # MediCabinet — Application mobile (Flutter)
 
-Application Android / iOS de gestion de cabinet médical, connectée à l'API Spring Boot
-(`../backend`). Aucune donnée n'est stockée en dur : tout provient de l'API REST.
+Application de gestion de cabinet médical, connectée à l'API Spring Boot (`../backend`) :
+**navigateur web (Google Chrome)**, Android et iOS avec le même code. Aucune donnée n'est stockée
+en dur : tout provient de l'API REST et de la base MySQL (MariaDB XAMPP).
 
 | Élément | Choix (versions résolues le 27/11/2026) |
 |---|---|
@@ -9,7 +10,7 @@ Application Android / iOS de gestion de cabinet médical, connectée à l'API Sp
 | Design | Material 3 via `material_ui` 1.11 (le paquet qui remplace `package:flutter/material.dart`) |
 | État | `flutter_riverpod` 3.5 |
 | HTTP | `dio` 5.11 + intercepteur JWT avec renouvellement automatique |
-| Stockage des jetons | `flutter_secure_storage` 11.2 (Android Keystore / iOS Keychain) |
+| Stockage des jetons | `flutter_secure_storage` 11.2 (Android Keystore / iOS Keychain / navigateur : WebCrypto) |
 | Navigation | `go_router` 18.1 : redirections selon la session et le rôle |
 | Graphiques | `fl_chart` 1.3 |
 | Calendrier | `table_calendar` 3.3 |
@@ -83,7 +84,25 @@ navigation (`RouteGuard`) ne sont qu'un confort d'interface.
 Vérification : `flutter doctor` doit afficher `[√] Android toolchain`. Les erreurs
 « Visual Studio » (applications Windows de bureau) peuvent être ignorées.
 
-## 3. Lancer sur un téléphone Android en USB (recommandé)
+## 3. Lancer dans Google Chrome (sans émulateur)
+
+1. Démarrer MySQL dans le XAMPP Control Panel.
+2. Démarrer le backend : `backend\start-backend.cmd` (attendre `Started MediCabinetApplication`).
+3. Dans VS Code : *Exécuter et déboguer* (Ctrl+Shift+D) > **MediCabinet - Chrome (web)** > F5.
+   En ligne de commande :
+   ```bash
+   cd mobile
+   flutter run -d chrome --web-port 5000 --dart-define=API_BASE_URL=http://localhost:8080/api
+   ```
+4. L'application s'ouvre sur **http://localhost:5000**. Se connecter avec le compte ADMIN de
+   `backend/.env`, puis créer les comptes du cabinet (voir section 4).
+
+Le **port 5000 est obligatoire** : c'est l'origine autorisée par le backend
+(`CORS_ALLOWED_ORIGINS` dans `backend/.env`). Fermer la fenêtre Chrome ouverte par Flutter arrête
+l'application ; relancer alors F5. Pour une version compilée servie par n'importe quel serveur web :
+`flutter build web --dart-define=API_BASE_URL=http://localhost:8080/api` (dossier `build/web`).
+
+## 3 bis. Lancer sur un téléphone Android en USB
 
 1. Sur le téléphone, activer les **Options pour les développeurs** (taper 7 fois sur « Numéro de build »),
    puis activer le **Débogage USB**.
@@ -116,31 +135,34 @@ Vérification : `flutter doctor` doit afficher `[√] Android toolchain`. Les er
 | Cible | Commande |
 |---|---|
 | Téléphone en Wi-Fi | `flutter run --dart-define=API_BASE_URL=http://IP_DU_PC:8080/api`. Trouver l'IP avec `ipconfig`, puis ouvrir le port 8080 dans le pare-feu Windows (PowerShell administrateur) : `New-NetFirewallRule -DisplayName "MediCabinet API" -Direction Inbound -Protocol TCP -LocalPort 8080 -Action Allow -Profile Private` |
-| Émulateur Android | `flutter run` (valeur par défaut `http://10.0.2.2:8080/api`). Nécessite une image système et un AVD, non installés sur ce poste |
+| Émulateur Android | `flutter run` (valeur par défaut sur mobile : `http://10.0.2.2:8080/api` ; sur le web : `http://localhost:8080/api`). Nécessite une image système et un AVD, non installés sur ce poste |
 | Simulateur iOS (macOS uniquement) | `flutter run --dart-define=API_BASE_URL=http://localhost:8080/api` |
 | Production | `flutter build apk --release --dart-define=API_BASE_URL=https://votre-domaine/api` (HTTPS obligatoire) |
 
 Le trafic HTTP non chiffré est autorisé **uniquement dans les builds debug**
 (`android/app/src/debug/AndroidManifest.xml`). Une build release exige HTTPS.
 
-## 4. Comptes de démonstration (données fictives)
+## 4. Comptes
 
-En mode debug, l'écran de connexion propose des boutons qui remplissent automatiquement
-les comptes de démonstration (mot de passe `Demo@2026`) :
+Aucun compte de démonstration : la base réelle démarre avec le seul compte **ADMIN** défini dans
+`backend/.env` (`ADMIN_EMAIL` / `ADMIN_PASSWORD`). L'administrateur crée ensuite les comptes depuis
+l'onglet **Comptes** > **Nouveau** :
 
-| Rôle | Email |
-|---|---|
-| Secrétaire | `secretaire@demo.medicabinet.ma` |
-| Médecin | `dr.alaoui@demo.medicabinet.ma` |
-| Patient | `patient@demo.medicabinet.ma` |
-| Admin | `admin@medicabinet.ma` (mot de passe défini dans `backend/.env`) |
+1. **Paramètres** du cabinet (Plus > Paramètres) : nom, adresse, téléphone, tarif par défaut.
+2. **Médecins** (Nouveau > Médecin), puis leurs **horaires** depuis leur fiche : sans horaires,
+   aucun créneau n'est proposé.
+3. **Secrétaire** (Nouveau > Secrétaire / administrateur).
+4. **Patients** : créés par la secrétaire (puis « Créer l'accès en ligne » sur la fiche), ou
+   auto-inscription depuis l'écran de connexion (« Créer un compte »).
+
+Chaque utilisateur peut changer son mot de passe dans **Profil**.
 
 ## 5. Tests
 
 ```bash
 cd mobile
 flutter analyze      # analyse statique : 0 problème
-flutter test         # 34 tests
+flutter test         # 220 tests (dont 186 ouvertures d'écrans)
 ```
 
 | Fichier | Ce qui est vérifié |
@@ -150,13 +172,27 @@ flutter test         # 34 tests
 | `test/core/navigation_test.dart` | Redirections (splash, onboarding, connexion, accueil), accès interdit selon le rôle, onglets par rôle |
 | `test/features/login_screen_test.dart` | Tests de widgets : onboarding puis connexion, lien d'inscription, champs obligatoires, **connexion invalide** |
 | `test/features/pdf_documents_test.dart` | Génération des PDF (ordonnance avec plusieurs médicaments, facture avec paiements), nettoyage des caractères |
+| `test/features/all_screens_test.dart` | **Chaque écran** de chaque rôle, en taille téléphone (390 px) et navigateur (1280 px), avec des réponses réelles de l'API ; plus le cas « cabinet vide » (ADMIN seul). Échoue à toute exception Flutter (débordement, contrainte invalide...) |
+
+Les réponses utilisées par `all_screens_test.dart` sont dans `test/fixtures/` (données de test
+générées par le script de fumée, aucune donnée réelle). Pour les régénérer après un changement d'API :
+
+```powershell
+backend\start-backend.cmd smoke                     # base de TEST vidée
+node mobile\tool\capture_screen_fixtures.mjs --empty # cabinet vide (avant le script de fumée)
+node backend\scripts\smoke-test.mjs                  # remplit la base de test
+node mobile\tool\capture_screen_fixtures.mjs         # 4 rôles avec données
+```
 
 ## 6. Limites connues
 
 - **Notifications push (FCM)** : non configurées. Les notifications internes (liste, badge,
-  « tout marquer lu ») fonctionnent. L'intégration Firebase est décrite pour la Phase 4.
-- **Mot de passe oublié** : sans serveur d'email, le jeton s'affiche dans la console du
-  backend (profil dev). On le colle ensuite dans l'écran « J'ai un jeton de réinitialisation ».
+  « tout marquer lu », rappels de la veille) fonctionnent. Procédure : [docs/guides/firebase.md](../docs/guides/firebase.md).
+- **Mot de passe oublié** : l'email (lien + jeton) part dès que SMTP est configuré dans
+  `backend/.env` (voir backend/README.md, section 8). Sans SMTP, le lien s'affiche dans la console
+  du backend (profil dev) ; l'administrateur peut aussi définir un nouveau mot de passe (Comptes > modifier).
 - **iOS** : le code est compatible, mais la compilation et le test demandent un Mac avec Xcode.
-- **Ordonnances PDF** : générées à titre de démonstration. Leur validité juridique demande la
-  conformité aux exigences réglementaires applicables (mention présente sur le document).
+- **Ordonnances PDF** : leur validité juridique demande la conformité aux exigences
+  réglementaires applicables (mention présente sur le document).
+- **Web** : sur Chrome, « Télécharger / partager » un PDF le télécharge ; l'impression ouvre la
+  boîte d'impression du navigateur.

@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -24,13 +23,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   bool _obscure = true;
   bool _loading = false;
   String? _error;
-
-  /// Comptes de démonstration FICTIFS (profil dev du backend), affichés en mode debug uniquement.
-  static const _demoAccounts = [
-    ('Secrétaire', 'secretaire@demo.medicabinet.ma'),
-    ('Médecin', 'dr.alaoui@demo.medicabinet.ma'),
-    ('Patient', 'patient@demo.medicabinet.ma'),
-  ];
 
   @override
   void dispose() {
@@ -122,22 +114,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         TextButton(onPressed: () => context.push('/register'), child: const Text('Créer un compte')),
                       ],
                     ),
-                    if (kDebugMode) ...[
-                      const SizedBox(height: 16),
-                      const DemoBanner(text: 'Mode démonstration : comptes FICTIFS du jeu de données de test '
-                          '(mot de passe Demo@2026). Touchez un compte pour remplir le formulaire.'),
-                      const SizedBox(height: 8),
-                      Wrap(spacing: 8, runSpacing: 8, alignment: WrapAlignment.center, children: [
-                        for (final (label, email) in _demoAccounts)
-                          ActionChip(
-                            label: Text(label),
-                            onPressed: () => setState(() {
-                              _email.text = email;
-                              _password.text = 'Demo@2026';
-                            }),
-                          ),
-                      ]),
-                    ],
                   ]),
                 ),
               ),

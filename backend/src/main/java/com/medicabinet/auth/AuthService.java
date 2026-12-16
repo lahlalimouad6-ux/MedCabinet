@@ -33,6 +33,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 
 /**
  * Inscription, connexion, rotation des refresh tokens, déconnexion et gestion du mot de passe.
@@ -55,6 +57,7 @@ public class AuthService {
     private final JwtService jwtService;
     private final AuditService auditService;
     private final AppProperties properties;
+    private final PasswordResetMailer passwordResetMailer;
     private final Clock clock;
 
     // ------------------------------------------------------------------ inscription / connexion
@@ -216,12 +219,16 @@ public class AuthService {
                     token.setTokenHash(TokenGenerator.sha256(raw));
                     token.setExpiresAt(now().plus(properties.passwordReset().tokenTtl()));
                     passwordResetTokenRepository.save(token);
-                    if (properties.passwordReset().logLink()) {
+                    if (passwordResetMailer.isEnabled()) {
+                        // Envoi après la validation de la transaction : le jeton existe en base
+                        // quand l'utilisateur ouvre l'email, et la connexion SMTP ne retient pas la transaction.
+                        afterCommit(() -> passwordResetMailer.send(user, raw));
+                    } else if (properties.passwordReset().logLink()) {
                         log.warn("[DEV - aucun SMTP configuré] Lien de réinitialisation pour {} : {}?token={}",
                                 user.getEmail(), properties.passwordReset().resetUrlBase(), raw);
                     } else {
-                        log.info("Demande de réinitialisation enregistrée pour l'utilisateur {} "
-                                + "(envoi d'email non configuré).", user.getId());
+                        log.warn("Demande de réinitialisation pour l'utilisateur {} : aucun email envoyé "
+                                + "(SMTP_HOST non configuré, voir backend/README.md).", user.getId());
                     }
                 });
     }
@@ -240,6 +247,19 @@ public class AuthService {
     }
 
     // ------------------------------------------------------------------ outils
+
+    private static void afterCommit(Runnable action) {
+        if (TransactionSynchronizationManager.isSynchronizationActive()) {
+            TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+                @Override
+                public void afterCommit() {
+                    action.run();
+                }
+            });
+        } else {
+            action.run();
+        }
+    }
 
     private AuthResponse issueTokens(User user, String familyId, String deviceInfo) {
         String raw = TokenGenerator.newToken();

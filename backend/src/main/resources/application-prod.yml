@@ -1,7 +1,7 @@
-# Profil de production : aucune donnée de démonstration, Swagger désactivé.
+# Profil de production : Swagger désactivé, aucun lien de réinitialisation dans les logs.
 app:
-  demo-data:
-    enabled: false
+  password-reset:
+    log-link: false
 
 springdoc:
   api-docs:

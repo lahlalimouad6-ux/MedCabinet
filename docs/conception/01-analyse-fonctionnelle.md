@@ -5,7 +5,7 @@
 
 ## 1. Contexte et objectif
 
-MediCabinet est une application mobile (Android / iOS) de gestion d'un cabinet médical.
+MediCabinet est une application (web Google Chrome, Android, iOS) de gestion d'un cabinet médical.
 Elle centralise les comptes, les patients, les médecins, les rendez-vous, les consultations,
 les dossiers médicaux, les ordonnances, la facturation, les notifications et les statistiques.
 
@@ -113,8 +113,8 @@ stateDiagram-v2
 - Une ordonnance contient **1 à n** médicaments (dosage, fréquence, durée, instructions).
 - Modifiable par son auteur tant qu'elle n'est pas `ISSUED`. Une fois émise, elle peut seulement être
   annulée (`CANCELLED`) et remplacée. On ne réécrit pas un document déjà remis au patient.
-- Le PDF porte la mention : *« Document généré par MediCabinet à titre de démonstration —
-  sa validité juridique nécessite la conformité aux exigences réglementaires applicables. »*
+- Le PDF porte la mention : *« Document généré par MediCabinet. Sa validité juridique nécessite
+  la conformité aux exigences réglementaires applicables. »*
 
 ### 4.4 Facturation et paiements
 
@@ -138,8 +138,10 @@ stateDiagram-v2
   l'adresse d'un autre et lire son dossier. La liaison passe par la secrétaire
   (« créer l'accès patient » sur un dossier existant).
 - Mot de passe oublié : génération d'un jeton à usage unique valable 30 min, stocké haché.
-  **Sans serveur SMTP configuré, le lien est seulement écrit dans les logs du backend en profil `dev`.**
-  La configuration SMTP sera documentée, sans prétendre que l'envoi d'email fonctionne d'office.
+  Le lien et le jeton sont envoyés par email dès qu'un serveur SMTP est configuré (`SMTP_*` dans
+  `backend/.env`, envoi après validation de la transaction, échec SMTP jamais révélé au client).
+  **Sans SMTP, le lien est seulement écrit dans les logs du backend en profil `dev`**, et l'administrateur
+  peut définir un nouveau mot de passe depuis la gestion des comptes.
 
 ### 4.6 Notifications
 
@@ -173,10 +175,10 @@ Le diagramme détaillé est dans [04-diagrammes-uml.md](04-diagrammes-uml.md).
 | Domaine | Exigence |
 |---|---|
 | Sécurité | JWT d'accès court (15 min), refresh token opaque avec rotation et détection de réutilisation, BCrypt, CORS restreint, secrets en variables d'environnement, aucune entité JPA exposée |
-| Confidentialité | Cloisonnement médical, journal d'audit, données de démonstration 100 % fictives |
+| Confidentialité | Cloisonnement médical, journal d'audit, aucune donnée de démonstration en base réelle ; les tests utilisent une base séparée |
 | Intégrité | Clés étrangères en `RESTRICT` (pas de cascade destructrice sur les données médicales), archivage logique |
 | Performance | Pagination serveur sur toutes les listes, index sur les colonnes de recherche et de filtrage |
 | Fuseau horaire | Stockage en `DATETIME` en heure locale du cabinet (`Africa/Casablanca`), la JVM étant forcée sur ce fuseau |
 | Ergonomie | Material 3, bleu médical #1976D2, accent #16A34A, fond #F5F7FA, états de chargement, d'erreur et vides partout |
-| Qualité | Tests unitaires, tests de contrôleurs et de sécurité (backend), tests de widgets et de services (Flutter) |
-| Portabilité | Android et iOS, URL d'API configurable (émulateur, téléphone physique, production) |
+| Qualité | Tests unitaires, tests de contrôleurs et de sécurité (backend), tests de widgets et de services (Flutter), ouverture automatique de chaque écran pour chaque rôle |
+| Portabilité | Web (Google Chrome), Android et iOS, URL d'API configurable (navigateur, émulateur, téléphone physique, production) |

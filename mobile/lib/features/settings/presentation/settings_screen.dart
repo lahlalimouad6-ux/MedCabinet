@@ -32,8 +32,8 @@ class SettingsScreen extends ConsumerWidget {
         const SizedBox(height: 16),
         SectionCard(title: 'Application', child: Column(children: [
           const InfoRow(label: 'Version', value: '1.0.0', icon: Icons.info_outline),
-          const InfoRow(label: 'Serveur API', value: Env.apiBaseUrl, icon: Icons.dns_outlined),
-          InfoRow(label: 'Mode', value: kDebugMode ? 'Développement (démonstration)' : 'Production', icon: Icons.build_outlined),
+          InfoRow(label: 'Serveur API', value: Env.apiBaseUrl, icon: Icons.dns_outlined),
+          InfoRow(label: 'Mode', value: kDebugMode ? 'Développement' : 'Production', icon: Icons.build_outlined),
           const InfoRow(label: 'Notifications push', value: 'Non configurées (notifications internes actives)',
               icon: Icons.notifications_off_outlined),
         ])),
@@ -43,8 +43,8 @@ class SettingsScreen extends ConsumerWidget {
           child: Text(
             'Les données médicales sont accessibles uniquement au médecin traitant et au patient. '
             'Les accès et modifications sensibles sont journalisés. Les jetons de session sont stockés '
-            'de manière chiffrée sur l\'appareil. Les ordonnances générées le sont à titre de démonstration : '
-            'leur validité juridique nécessite la conformité aux exigences réglementaires applicables.',
+            'de manière chiffrée sur l\'appareil. La validité juridique des ordonnances générées nécessite '
+            'la conformité aux exigences réglementaires applicables.',
             style: TextStyle(color: AppColors.textSecondary),
           ),
         ),

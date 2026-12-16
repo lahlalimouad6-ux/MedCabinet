@@ -128,7 +128,8 @@ class StatGrid extends StatelessWidget {
   Widget build(BuildContext context) => LayoutBuilder(builder: (context, constraints) {
         final columns = constraints.maxWidth > 900 ? 4 : constraints.maxWidth > 600 ? 3 : 2;
         const spacing = 12.0;
-        final width = (constraints.maxWidth - spacing * (columns - 1)) / columns;
+        // Bornée à 0 : largeur disponible nulle (fenêtre web réduite, redimensionnement en cours).
+        final width = ((constraints.maxWidth - spacing * (columns - 1)) / columns).clamp(0.0, double.infinity);
         return Wrap(
           spacing: spacing,
           runSpacing: spacing,
@@ -208,9 +209,9 @@ class InitialsAvatar extends StatelessWidget {
       );
 }
 
-/// Bandeau signalant des données de démonstration.
-class DemoBanner extends StatelessWidget {
-  const DemoBanner({super.key, required this.text});
+/// Bandeau d'information (avertissement non bloquant).
+class InfoBanner extends StatelessWidget {
+  const InfoBanner({super.key, required this.text});
 
   final String text;
 
@@ -223,7 +224,7 @@ class DemoBanner extends StatelessWidget {
           border: Border.all(color: AppColors.warning.withValues(alpha: 0.4)),
         ),
         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const Icon(Icons.science_outlined, color: AppColors.warning, size: 20),
+          const Icon(Icons.info_outline, color: AppColors.warning, size: 20),
           const SizedBox(width: 10),
           Expanded(child: Text(text, style: const TextStyle(fontSize: 12.5))),
         ]),

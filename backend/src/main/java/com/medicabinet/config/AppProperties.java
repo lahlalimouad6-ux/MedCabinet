@@ -15,7 +15,7 @@ public record AppProperties(
         BootstrapAdmin bootstrapAdmin,
         Cors cors,
         Fcm fcm,
-        DemoData demoData) {
+        Mail mail) {
 
     public record Jwt(String secret,
                       @DefaultValue("medicabinet") String issuer,
@@ -26,9 +26,10 @@ public record AppProperties(
     /**
      * @param logLink écrit le lien de réinitialisation dans les logs. Uniquement en développement,
      *                tant qu'aucun serveur SMTP n'est configuré : jamais en production.
+     * @param resetUrlBase adresse de l'écran de réinitialisation, complétée par {@code ?token=...}
      */
     public record PasswordReset(@DefaultValue("PT30M") Duration tokenTtl,
-                                @DefaultValue("medicabinet://reset-password") String resetUrlBase,
+                                @DefaultValue("http://localhost:5000/#/reset-password") String resetUrlBase,
                                 @DefaultValue("false") boolean logLink) {
     }
 
@@ -41,6 +42,21 @@ public record AppProperties(
     public record Fcm(@DefaultValue("false") boolean enabled) {
     }
 
-    public record DemoData(@DefaultValue("false") boolean enabled) {
+    /**
+     * Serveur SMTP pour l'envoi des emails (mot de passe oublié). L'envoi est actif dès que
+     * {@code host} est renseigné ; sinon aucun email n'est envoyé.
+     *
+     * @param from adresse d'expéditeur ; par défaut {@code username}
+     */
+    public record Mail(String host,
+                       @DefaultValue("587") int port,
+                       String username,
+                       String password,
+                       String from,
+                       @DefaultValue("true") boolean starttls) {
+
+        public boolean enabled() {
+            return host != null && !host.isBlank();
+        }
     }
 }
